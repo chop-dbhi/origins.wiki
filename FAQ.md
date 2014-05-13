@@ -1,0 +1,5 @@
+## How does a provenance graph differ from a logging system?
+
+Most logging systems are designed to emit events that are represented as records/tuples, typically written to a [logfile](http://en.wikipedia.org/wiki/Logfile) or database. Logging of this kind is generally intended for high-throughput transactional events where each event is typically isolated. This has a very different purpose from a provenance graph where each event may be connected to multiple distinct objects each of which may be connected to other objects. Furthermore, being in a native graph database, queries can be ran to ask questions or make assertions about the provenance.
+
+These two concepts are not mutually exclusive and possibly complementary. Log records *could* be used to build a provenance graph if the record format is robust enough to prevent ambiguity between objects that are involved.
