@@ -15,7 +15,7 @@ The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR
 
 #### Dependence
 
-**Dependence** is the declared dependency of one entity on another. The semantics of this dependency is domain specific. This component is managed by the Dependency Tracker.
+**Dependence** is the declared dependency of one entity on another. The semantics of this dependency is domain specific. This component is managed by the [Dependency Tracker](#dependency-tracker).
 
 *Dependence*, written as `origins:wasDependentOn(e2, e1, attrs)` in PROV-N, has:
 
@@ -25,7 +25,7 @@ The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR
 
 #### Target
 
-An entity of type `origins:Relationship` can define a member that is declared a **target** of the relationship. This is a sub-type of Dependence and thus is managed by the Dependency Tracker.
+An entity of type `origins:Relationship` can define a member that is declared a **target** of the relationship. This is a sub-type of [Dependence](#dependence) and thus is managed by the [Dependency Tracker](#dependency-tracker).
 
 *Target*, written as `origins:hadTarget(r, e, attrs)` in PROV-N, has:
 
@@ -35,7 +35,7 @@ An entity of type `origins:Relationship` can define a member that is declared a 
 
 #### Source
 
-An entity of type `origins:Relationship` can define a member that is declared a **source** of the relationship. This is a sub-type of Dependence and thus is managed by the Dependency Tracker.
+An entity of type `origins:Relationship` can define a member that is declared a **source** of the relationship. This is a sub-type of [Dependence](#dependence) and thus is managed by the [Dependency Tracker](#dependency-tracker).
 
 *Source*, written as `origins:hadSource(r, e, attrs)` in PROV-N, has:
 
@@ -57,9 +57,9 @@ However, the `time*` attributes defined in the specification are intended to rep
 
 ### Values
 
-#### `origins:Relationship` for `prov:type`
+#### `origins:Relationship`
 
-Sub-type of collection that requires at least two members. In addition, the semantics of a relationship member implies the relationship is *undirected*. Alternatively, members related using **hadTarget** or **hadSource** relation result in a *directed* relationship . One constraint of this type is that a relationship **must have** all undirected members or at least one source and at least one target.
+Sub-type of `prov:Collection` that requires at least two members. In addition, the semantics of a relationship member implies the relationship is *undirected*. Alternatively, members related using [hadTarget](#target) or [hadSource](#source) relation result in a *directed* relationship . One constraint of this type is that a relationship **must have** all undirected members or at least one source and at least one target.
 
 ## Dependency Tracker
 
@@ -69,5 +69,5 @@ This scenario provides an argument for needing a mechanism that responds to acti
 
 - Entities *used* by an activity that *generated* entities will be tracked. The qualification is that a used entity is invalidated and the generated entities (for the same activity) are not invalid.
 
-For general purpose dependency tracking between who entities, Origins defines the `wasDependentOn` component which is qualifies this behavior as well. If the dependency is invalidated, all dependents are notified.
+For general purpose dependency tracking between who entities, Origins defines the [Dependence](#dependence) component which is qualifies this behavior as well. If the dependency is invalidated, all dependents are notified.
 
