@@ -15,7 +15,7 @@ The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR
 
 #### Namespace
 
-Object that can contain a set of resources. Namespaces are uniquely identified by a URI and a shorter prefix that will be used as the default value for display and export. This component formalizes namespaces as used in PROV documents.
+Object that can contain a set of repositories. Namespaces are uniquely identified by a URI and a shorter prefix that will be used as the default value for display and export. This component formalizes namespaces as used in PROV documents.
 
 In an application context, namespaces may be managed by one or more agents.
 
@@ -23,9 +23,9 @@ In an application context, namespaces may be managed by one or more agents.
 
 Given a PROV document, all namespaces will be created in the application if they do not already exist. They can be *claimed* at a later time, however until then no provenance can be captured on behalf of the namespace, only referenced.
 
-#### Resource
+#### Repository
 
-Contains all objects that are explicitly associated with the resource including entities, activities, and agents. Namespaces and other resources cannot be contained in a resource. Contained objects are either *anonymous* (no `id` specified) or uniquely identified  by their `id`.
+Contains all objects that are explicitly associated with the repository including entities, activities, and agents. Namespaces and other repositories cannot be contained in a repository. Contained objects are either *anonymous* (no `id` specified) or uniquely identified  by their `id`.
 
 #### Dependence
 
