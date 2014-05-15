@@ -9,9 +9,23 @@ Like PROV, Origins defines a namespace URI and prefix for components defined by 
 
 ## Extensions
 
-The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR/prov-dm/#extensibility-section) for supporting domain-specific needs. Below are extensions defined by Origins to support workflows around with relevant semantics and constraints.
+The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR/prov-dm/#extensibility-section) for supporting domain-specific needs. Below are extensions defined by Origins to support representing provenance of data elements and models as well organizational structures for access control.
 
 ### Components
+
+#### Namespace
+
+Object that can contain a set of resources. Namespaces are uniquely identified by a URI and a shorter prefix that will be used as the default value for display and export. This component formalizes namespaces as used in PROV documents.
+
+In an application context, namespaces may be managed by one or more agents.
+
+**Namespace Visibility**
+
+Given a PROV document, all namespaces will be created in the application if they do not already exist. They can be *claimed* at a later time, however until then no provenance can be captured on behalf of the namespace, only referenced.
+
+#### Resource
+
+Contains all objects that are explicitly associated with the resource including entities, activities, and agents. Namespaces and other resources cannot be contained in a resource. Contained objects are either *anonymous* (no `id` specified) or uniquely identified  by their `id`.
 
 #### Dependence
 
@@ -55,7 +69,7 @@ Timestamp for an object. This always denotes the creation time of the object sin
 
 However, the `time*` attributes defined in the specification are intended to represent the times the events occurred, whereas `origins:timestamp` is only guaranteed to denote the time the provenance was recorded in Origins. Depending on the delay between capturing and recording provenance, the certainty of this provenance theoretically decreases if only the `origins:timestamp` is present.
 
-### Values
+### Types
 
 #### `origins:Relationship`
 
@@ -70,4 +84,3 @@ This scenario provides an argument for needing a mechanism that responds to acti
 - Entities *used* by an activity that *generated* entities will be tracked. The qualification is that a used entity is invalidated and the generated entities (for the same activity) are not invalid.
 
 For general purpose dependency tracking between who entities, Origins defines the [Dependence](#dependence) component which is qualifies this behavior as well. If the dependency is invalidated, all dependents are notified.
-
