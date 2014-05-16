@@ -1,86 +1,64 @@
-The Origins provenance graph API is an implementation based on the [W3C PROV](http://www.w3.org/TR/prov/) specification. The components defined in the API closely follow the terminology defined in [PROV-DM](http://www.w3.org/TR/prov-dm/) or provide alternate terminologies that map to the native term for the sake of usability. Terminologies that are alternates to those defined in PROV-DM are noted below.
+The Origins Provenance Graph contains implementation of the [W3C PROV](http://www.w3.org/TR/prov/) specification.
 
-## Namespace
+The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document are represented as either nodes or edges in the graph. Entities, Agents, and Activities as well as Bundles and Documents are represented as nodes. All relations are defined as binary relationships between their respective object types. In cases where a relation has more than two objects, additional relationships are created between the respective entities. Relation attributes are defined as properties on the primary relationship.
 
-Like PROV, Origins defines a namespace URI and prefix for components defined by Origins.
+## Core Types
 
-- URI: http://origins.link/
-- Prefix: `origins`
+- [Object](#object)
+- [Revision](#revision)
 
-## Extensions
+## Object Types
 
-The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR/prov-dm/#extensibility-section) for supporting domain-specific needs. Below are extensions defined by Origins to support representing provenance of data elements and models as well organizational structures for access control.
+- [Entity](#entity)
+- [Activity](#activity)
+- [Agent](#agent)
+- [Bundle](#bundle)
 
-### Components
+## Multi-tenant Types
 
-#### Namespace
+- [Namespace](#namespace)
+- [Repository](#repository)
 
-Object that can contain a set of repositories. Namespaces are uniquely identified by a URI and a shorter prefix that will be used as the default value for display and export. This component formalizes namespaces as used in PROV documents.
+### Object
 
-In an application context, namespaces may be managed by one or more agents.
+An object is a logical representation of a cumulative set of revisions and related provenance. It consists only of an identifier and is the primary entry point for all of an object's provenance. Note, the Object type is not intended to be used directly as it has no semantics in the PROV data model, but acts as an *interface* for specific object types.
 
-**Namespace Visibility**
+### Revision
 
-Given a PROV document, all namespaces will be created in the application if they do not already exist. They can be *claimed* at a later time, however until then no provenance can be captured on behalf of the namespace, only referenced.
+A revision is an immutable type that is a representation of an object at some point into time. Revisions are what provenance data is physically tied to, rather than the object itself. Revisions are created whenever an object undergoes the `generation` event.
 
-#### Repository
+Also note that when it is mentioned that "two objects are related", what this translates to is "two objects' revisions are related". That is, relationships are not created between objects themselves, but rather the specific revisions that correctly denote the expression.
 
-Contains all objects that are explicitly associated with the repository including entities, activities, and agents. Namespaces and other repositories cannot be contained in a repository. Contained objects are either *anonymous* (no `id` specified) or uniquely identified  by their `id`.
+### Entity
 
-#### Dependence
+Corresponds to an [entity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity) as defined in the PROV-DM document.
 
-**Dependence** is the declared dependency of one entity on another. The semantics of this dependency is domain specific. This component is managed by the [Dependency Tracker](#dependency-tracker).
+### Agent
 
-*Dependence*, written as `origins:wasDependentOn(e2, e1, attrs)` in PROV-N, has:
+Corresponds to an [agent](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-agent) as defined in the PROV-DM document. As noted in the spec:
 
-- `dependent` - The identifier (e2) of the dependent entity
-- `dependency` - The identifier (e1) of the entity that is the dependency
-- `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this dependence.
+> An agent may be a particular type of entity or activity. This means that the model can be used to express provenance of the agents themselves.
 
-#### Target
+This implies an agent is merely a construct based on the how either an entity or activity is being used. However, in this data model agents are treated as independent of entities and activities to prevent ambiguity during lookups.
 
-An entity of type `origins:Relationship` can define a member that is declared a **target** of the relationship. This is a sub-type of [Dependence](#dependence) and thus is managed by the [Dependency Tracker](#dependency-tracker).
+### Activity
 
-*Target*, written as `origins:hadTarget(r, e, attrs)` in PROV-N, has:
+Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-activity) as defined in the PROV-DM document.
 
-- `relationship` - The identifier (r) of the relationship
-- `targetEntity` - The identifier (e) of the target member entity
-- `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this target member.
+### Bundle
 
-#### Source
+Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
 
-An entity of type `origins:Relationship` can define a member that is declared a **source** of the relationship. This is a sub-type of [Dependence](#dependence) and thus is managed by the [Dependency Tracker](#dependency-tracker).
+Since bundles express relations using a hierarchical notation (e.g. `bundle ex:foo ... endBundle` in PROV-N), the `origins:hadDefinition` relationship type is used to physically express this relationship in the graph.
 
-*Source*, written as `origins:hadSource(r, e, attrs)` in PROV-N, has:
+### Repository
 
-- `relationship` - The identifier (r) of the relationship
-- `sourceEntity` - The identifier (e) of the source member entity
-- `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this source member.
+A repository is a named container for objects. Note that revisions, other repositories and namespaces (below) cannot be stored in a repository.
 
-### Attributes
+The relationship `hadObject` is used to relate the repository and objects in the graph.
 
-#### `origins:id`
+### Namespace
 
-Identifier for an object. All objects have an identifier whether it is supplied explicitly or generated by Origins. If an object provides a value for the `id` attribute, this will be copied into `origins:id` unless a value is defined for the `origins:id` attribute explicitly or set to `true` which explicit creation of a unique identifier regardless if the `id` attribute is present. The common case for this is if `id` is not reliable and the client wants to rely on an alternate stable identifier for subsequent records.
+A namespace is a named container for repositories. It is differentiated from a repository by relying on a URI to universally identify itself. The combination of a namespace and repositories provides a convenient way to setup a multi-tenant graph.
 
-#### `origins:timestamp`
-
-Timestamp for an object. This always denotes the creation time of the object since all objects are immutable. Although PROV-DM defines various `time`, `startTime` and `endTime` attributes, none of these are required by the specification and thus not reliable.
-
-However, the `time*` attributes defined in the specification are intended to represent the times the events occurred, whereas `origins:timestamp` is only guaranteed to denote the time the provenance was recorded in Origins. Depending on the delay between capturing and recording provenance, the certainty of this provenance theoretically decreases if only the `origins:timestamp` is present.
-
-### Types
-
-#### `origins:Relationship`
-
-Sub-type of `prov:Collection` that requires at least two members. In addition, the semantics of a relationship member implies the relationship is *undirected*. Alternatively, members related using [hadTarget](#target) or [hadSource](#source) relation result in a *directed* relationship . One constraint of this type is that a relationship **must have** all undirected members or at least one source and at least one target.
-
-## Dependency Tracker
-
-In many domains, entities frequently depend on the other entities in some way or another. For example, if a research paper is being written that relies on external data and the data changes after it had been *used*, it may be necessary or desirable to use the new data for the paper.
-
-This scenario provides an argument for needing a mechanism that responds to activities resulting in invalidation of entity dependencies. From the PROV-DM, the following pattern qualifies for this behavior:
-
-- Entities *used* by an activity that *generated* entities will be tracked. The qualification is that a used entity is invalidated and the generated entities (for the same activity) are not invalid.
-
-For general purpose dependency tracking between who entities, Origins defines the [Dependence](#dependence) component which is qualifies this behavior as well. If the dependency is invalidated, all dependents are notified.
+The relationship `hadRepository` is used to relate the namespace and repositories in the graph.
