@@ -1,4 +1,4 @@
-The Origins Provenance Graph contains implementation of the [W3C PROV](http://www.w3.org/TR/prov/) specification.
+The Origins Provenance Graph contains an implementation of the [W3C PROV](http://www.w3.org/TR/prov/) specification.
 
 The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document are represented as either nodes or edges in the graph. Entities, Agents, and Activities as well as Bundles and Documents are represented as nodes. All relations are defined as binary relationships between their respective object types. In cases where a relation has more than two objects, additional relationships are created between the respective entities. Relation attributes are defined as properties on the primary relationship.
 
