@@ -55,10 +55,10 @@ Since bundles express relations using a hierarchical notation (e.g. `bundle ex:f
 
 A repository is a named container for objects. Note that revisions, other repositories and namespaces (below) cannot be stored in a repository.
 
-The relationship `hadObject` is used to relate the repository and objects in the graph.
+The relationship `origins:hadObject` is used to relate the repository and objects in the graph.
 
 ### Namespace
 
 A namespace is a named container for repositories. It is differentiated from a repository by relying on a URI to universally identify itself. The combination of a namespace and repositories provides a convenient way to setup a multi-tenant graph.
 
-The relationship `hadRepository` is used to relate the namespace and repositories in the graph.
+The relationship `origins:hadRepository` is used to relate the namespace and repositories in the graph.
