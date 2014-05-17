@@ -21,25 +21,25 @@ The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document 
 
 **[Relationships](#relationships)**
 
-- [wasGeneratedBy](#wasGeneratedBy)
-- [wasInformedBy](#wasInformedBy)
-- [wasStartedBy](#wasStartedBy)
-- [wasEndedBy](#wasEndedBy)
-- [wasInvalidatedBy](#wasInvalidatedBy)
-- [wasDerivedFrom](#wasDerivedFrom)
-- [wasAttributedTo](#wasAttributedTo)
-- [wasAssociatedWith](#wasAssociatedWith)
-- [wasInfluencedBy](#wasInfluencedBy)
-- [alternateOf](#alternateOf)
-- [specializationOf](#specializationOf)
-- [actedOnBehalfOf](#actedOnBehalfOf)
+- [wasGeneratedBy](#wasgeneratedby)
+- [wasInformedBy](#wasinformedby)
+- [wasStartedBy](#wasstartedby)
+- [wasEndedBy](#wasendedby)
+- [wasInvalidatedBy](#wasinvalidatedby)
+- [wasDerivedFrom](#wasderivedfrom)
+- [wasAttributedTo](#wasattributedto)
+- [wasAssociatedWith](#wasassociatedwith)
+- [wasInfluencedBy](#wasinfluencedby)
+- [alternateOf](#alternateof)
+- [specializationOf](#specializationof)
+- [actedOnBehalfOf](#actedonbehalfof)
 - [used](#used)
-- [hadMember](#hadMember)
-- [hadSource](#hadSource)
-- [hadTarget](#hadTarget)
-- [hadExpression](#hadExpression)
-- [hadObject](#hadObject)
-- [hadRepository](#hadRepository)
+- [hadMember](#hadmember)
+- [hadSource](#hadsource)
+- [hadTarget](#hadtarget)
+- [hadExpression](#hadexpression)
+- [hadObject](#hadobject)
+- [hadRepository](#hadrepository)
 
 ---
 
@@ -104,13 +104,13 @@ Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#ter
 
 Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
 
-Since bundles use a hierarchical notation (e.g. `bundle ex:foo ... endBundle` in PROV-N) to contain expressions, the [hadExpression](#hadExpression) relationship type is used to physically express this relationship in the graph.
+Since bundles use a hierarchical notation (e.g. `bundle ex:foo ... endBundle` in PROV-N) to contain expressions, the [hadExpression](#hadexpression) relationship type is used to physically express this relationship in the graph.
 
 ### Relationship
 
 Sub-type of [prov:Collection](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection) that requires at least two members.
 
-The semantics of a relationship having members with the standard [hadMember](#hadMember) relation denotes the relationship is undirected. Alternatively, members related using [hadTarget](#hadTarget) or [hadSource](#hadSource) relation denotes a directed relationship.
+The semantics of a relationship having members with the standard [hadMember](#hadmember) relation denotes the relationship is undirected. Alternatively, members related using [hadTarget](#hadtarget) or [hadSource](#hadsource) relation denotes a directed relationship.
 
 One constraint of this type is that a relationship must have either all undirected members or all directed members with at least one source and one target.
 
@@ -120,13 +120,13 @@ One constraint of this type is that a relationship must have either all undirect
 
 A repository is a named container for objects. Note that revisions, other repositories and namespaces (below) cannot be stored in a repository.
 
-The relationship [hadObject](#hadObject) is used to relate the repository and objects in the graph.
+The relationship [hadObject](#hadobject) is used to relate the repository and objects in the graph.
 
 ### Namespace
 
 A namespace is a named container for repositories. It is differentiated from a repository by relying on a URI to universally identify itself. The combination of a namespace and repositories provides a convenient way to setup a multi-tenant graph.
 
-The relationship [hadRepository](#hadRepository) is used to relate the namespace and repositories in the graph.
+The relationship [hadRepository](#hadrepository) is used to relate the namespace and repositories in the graph.
 
 ## Relationships
 
@@ -198,7 +198,7 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 ### hadTarget
 
-Sub-type of [hadMember](#hadMember) used between a [Relationship](#relationship) and member and denoting a forward-directed relationship.
+Sub-type of [hadMember](#hadmember) used between a [Relationship](#relationship) and member and denoting a forward-directed relationship.
 
 ### hadSource
 
