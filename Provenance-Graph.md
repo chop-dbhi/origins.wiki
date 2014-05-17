@@ -35,7 +35,7 @@ The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document 
 - [actedOnBehalfOf](#actedOnBehalfOf)
 - [used](#used)
 - [hadMember](#hadMember)
-- [hadDefinition](#hadDefinition)
+- [hadExpression](#hadExpression)
 - [hadObject](#hadObject)
 - [hadRepository](#hadRepository)
 
@@ -45,13 +45,22 @@ The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document 
 
 ### Object
 
-An object is a logical representation of a cumulative set of revisions and related provenance. It consists only of an identifier and is the primary entry point for all of an object's provenance. Note, the Object type is not intended to be used directly as it has no semantics in the PROV data model, but acts as an *interface* for specific object types.
+An object is a logical representation of a cumulative set of revisions and related provenance. It consists only of an identifier and is the primary entry point for all of an object's provenance. Note, the *Object* type is not intended to be used directly as it has no semantics in the PROV data model, but acts as an *interface* for specific object types.
+
+#### Attributes
+
+- **origins:id** - The identifier of the object which must be a string. If not explicitly specified, the internal [UUID](http://en.wikipedia.org/wiki/Uuid) will be used.
+- **origins:uri** - An optional absolute canonical URI. If not defined, the absolute URI will be constructed based on the namespace, repository, and id of this object.
 
 ### Revision
 
 A revision is an immutable type that is a representation of an object at some point into time. Revisions are what provenance data is physically tied to, rather than the object itself. Revisions are created whenever an object undergoes the generation event.
 
 Also note that when it is mentioned that "two objects are related", what this translates to is "two objects' revisions are related". That is, relationships are not created between objects themselves, but rather the specific revisions that correctly denote the expression.
+
+#### Attributes
+
+- **prov:type** - Corresponds to the [prov:type](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-type) attribute.
 
 ## Object Types
 
@@ -61,14 +70,13 @@ Corresponds to an [entity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-
 
 #### Types
 
-- Revision
-- Quotation
-- PrimarySource
-- Plan
-- Collection
-- EmptyCollection
-- [Relationship](#relationship)* *represented explicitly*
-- [Bundle](#bundle)* *represented explicitly*
+Pre-defined entity types for the `prov:type` attribute:
+
+- **prov:Plan** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:plan)
+- **prov:Collection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection)
+- **prov:EmptyCollection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:emptyCollection)
+- **[prov:Bundle](#bundle)** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:bundle)
+- **[origins:Relationship](#relationship)**
 
 ### Agent
 
@@ -80,9 +88,11 @@ This implies an agent is merely a construct based on the how either an entity or
 
 #### Types
 
-- Person
-- Organization
-- SoftwareAgent
+Pre-defined agent types for the `prov:type` attribute:
+
+- **prov:Person** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:person)
+- **prov:Organization** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:organization)
+- **prov:SoftwareAgent** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:softwareAgent)
 
 ### Activity
 
@@ -92,7 +102,15 @@ Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#ter
 
 Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
 
-Since bundles express relations using a hierarchical notation (e.g. `bundle ex:foo ... endBundle` in PROV-N), the [hadDefinition](#hadDefinition) relationship type is used to physically express this relationship in the graph.
+Since bundles use a hierarchical notation (e.g. `bundle ex:foo ... endBundle` in PROV-N) to contain expressions, the [hadExpression](#hadExpression) relationship type is used to physically express this relationship in the graph.
+
+### Relationship
+
+Sub-type of [prov:Collection](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection) that requires at least two members.
+
+The semantics of a relationship having members with the standard [hadMember](#hadMember) relation denotes the relationship is undirected. Alternatively, members related using [hadTarget](#hadTarget) or [hadSource](#hadSource) relation denotes a directed relationship.
+
+One constraint of this type is that a relationship must have either all undirected members or all directed members with at least one source and one target.
 
 ## Multi-Tenant Types
 
@@ -130,6 +148,14 @@ Corresponds to [wasEndedBy](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 Corresponds to [wasDerivationBy](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-derivation) as defined in the PROV-DM document.
 
+#### Types
+
+Pre-defined derivation types for the `prov:type` attribute:
+
+- **prov:Revision** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:revision)
+- **Quotation** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:quotation)
+- **PrimarySource** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:primarySource)
+
 ### wasAttributedTo
 
 Corresponds to [wasAttributedBy](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-attribution) as defined in the PROV-DM document.
@@ -166,8 +192,24 @@ Corresponds to [used](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-us
 
 Corresponds to [hadMember](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-membership) as defined in the PROV-DM document.
 
-### hadDefinition
+When used with a [Relationship](#relationship), this denotes an undirected relationship with the member.
+
+### hadTarget
+
+Sub-type of [hadMember](#hadMember) used between a [Relationship](#relationship) and member and denoting a forward-directed relationship.
+
+### hadSource
+
+Sub-type of [hadMember](#hadMember) used between a [Relationship](#relationship) and member and denoting a reverse-directed relationship.
+
+### hadExpression
+
+Relation between a [Bundle](#bundle) and an object denoting the object had been expressed in the bundle for objects imported from one of the PROV defined formats.
 
 ### hadObject
 
+Relation between a [Repository](#repository) and an [Object](#object) denoting the object is contained in the repository.
+
 ### hadRepository
+
+Relation between a [Namespace](#namespace) and a [Repository](#repository) denoting the repository is defined under the namespace.
