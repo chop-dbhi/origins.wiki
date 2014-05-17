@@ -35,6 +35,8 @@ The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document 
 - [actedOnBehalfOf](#actedOnBehalfOf)
 - [used](#used)
 - [hadMember](#hadMember)
+- [hadSource](#hadSource)
+- [hadTarget](#hadTarget)
 - [hadExpression](#hadExpression)
 - [hadObject](#hadObject)
 - [hadRepository](#hadRepository)
