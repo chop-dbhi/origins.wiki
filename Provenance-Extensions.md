@@ -1,8 +1,8 @@
 The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR/prov-dm/#extensibility-section) for supporting domain-specific needs. Below are extensions defined by Origins to support representing provenance of data elements and models as well organizational structures for access control.
 
-### Components
+## Components
 
-#### Dependence
+### Dependence
 
 **Dependence** is the declared dependency of one entity on another. The semantics of this dependency is domain specific.
 
@@ -12,7 +12,7 @@ The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR
 - `dependency` - The identifier (e1) of the entity that is the dependency
 - `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this dependence.
 
-#### Target
+### Target
 
 An entity of type `origins:Relationship` can define a member that is declared a **target** of the relationship. This is a sub-type of [Dependence](#dependence).
 
@@ -22,7 +22,7 @@ An entity of type `origins:Relationship` can define a member that is declared a 
 - `targetEntity` - The identifier (e) of the target member entity
 - `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this target member.
 
-#### Source
+### Source
 
 An entity of type `origins:Relationship` can define a member that is declared a **source** of the relationship. This is a sub-type of [Dependence](#dependence).
 
@@ -32,8 +32,8 @@ An entity of type `origins:Relationship` can define a member that is declared a 
 - `sourceEntity` - The identifier (e) of the source member entity
 - `attributes` - An optional set (attrs) of attribute-value pairs representing additional information about this source member.
 
-### Types
+## Types
 
-#### `origins:Relationship`
+### `origins:Relationship`
 
 Sub-type of `prov:Collection` that requires at least two members. In addition, the semantics of a relationship member implies the relationship is *undirected*. Alternatively, members related using [hadTarget](#target) or [hadSource](#source) relation result in a *directed* relationship . One constraint of this type is that a relationship **must have** all undirected members or at least one source and at least one target.
