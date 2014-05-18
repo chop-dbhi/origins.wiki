@@ -1,6 +1,6 @@
 The Origins Provenance Graph contains an implementation of the [W3C PROV](http://www.w3.org/TR/prov/) specification.
 
-The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document are represented as either nodes or edges in the graph. Entities, Agents, and Activities as well as Bundles and Documents are represented as nodes. All relations are defined as binary relationships between their respective object types. In cases where a relation has more than two objects, additional relationships are created between the respective entities. Relation attributes are defined as properties on the primary relationship.
+The components defined in the [PROV-DM](http://www.w3.org/TR/prov-dm/) document are represented as either nodes or relationships in the graph. Entities, Agents, and Activities as well as Bundles and Documents are represented as nodes. All relations are defined as binary relationships between their respective object types. In cases where a relation has more than two objects, additional relationships are created between the respective entities. Relation attributes are defined as properties on the primary relationship.
 
 **[Core Types](#core-types)**
 
@@ -63,6 +63,7 @@ Also note that when it is mentioned that "two objects are related", what this tr
 #### Attributes
 
 - **prov:type** - Corresponds to the [prov:type](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-type) attribute.
+- **origins:timestamp** - Time in milliseconds since Epoch. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage components. If the prior times are not specified, this timestamp *could* be used as a rule of thumb for when an activity or event occurred, but should not be relied on.
 
 ## Object Types
 
