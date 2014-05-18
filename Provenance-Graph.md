@@ -51,7 +51,8 @@ An object is a logical representation of a cumulative set of revisions and relat
 
 #### Attributes
 
-- **origins:id** - The identifier of the object which must be a string. If not explicitly specified, the internal [UUID](http://en.wikipedia.org/wiki/Uuid) will be used.
+- **origins:id** - The identifier of the object which must be a string.
+- **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when first created.
 - **origins:uri** - An optional absolute canonical URI. If not defined, the absolute URI will be constructed based on the namespace, repository, and id of this object.
 
 ### Revision
