@@ -1,5 +1,12 @@
 The PROV data model is defined with [extensibility in mind](http://www.w3.org/TR/prov-dm/#extensibility-section) for supporting domain-specific needs. Below are extensions defined by Origins to support representing provenance of data elements and models as well organizational structures for access control.
 
+## Namespace
+
+Like PROV, Origins defines a namespace URI and prefix for components defined by Origins.
+
+- URI: http://origins.link/
+- Prefix: `origins`
+
 ## Components
 
 ### Dependence
