@@ -51,9 +51,8 @@ An object is a logical representation of a cumulative set of revisions and relat
 
 #### Attributes
 
-- **origins:id** - The identifier of the object which must be a string.
+- **origins:id** - The object identifier which must be a string.
 - **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when first created.
-- **origins:uri** - An optional absolute canonical URI. If not defined, the absolute URI will be constructed based on the namespace, repository, and id of this object.
 
 ### Revision
 
@@ -63,7 +62,7 @@ Also note that when it is mentioned that "two objects are related", what this tr
 
 #### Attributes
 
-- **prov:type** - Corresponds to the [prov:type](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-attribute-type) attribute.
+- **origins:sha1** - The SHA1 hash of this revision's properties. This is generated based on JSON-encoding of the properties.
 - **origins:timestamp** - Time in milliseconds since Epoch. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage components. If the prior times are not specified, this timestamp *could* be used as a rule of thumb for when an activity or event occurred, but should not be relied on.
 
 ## Object Types
