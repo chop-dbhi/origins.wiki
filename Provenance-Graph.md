@@ -156,8 +156,8 @@ Corresponds to [wasDerivationBy](http://www.w3.org/TR/2013/REC-prov-dm-20130430/
 Pre-defined derivation types for the `prov:type` attribute:
 
 - **prov:Revision** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:revision)
-- **Quotation** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:quotation)
-- **PrimarySource** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:primarySource)
+- **prov:Quotation** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:quotation)
+- **prov:PrimarySource** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:primarySource)
 
 ### wasAttributedTo
 
