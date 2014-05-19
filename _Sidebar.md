@@ -3,4 +3,5 @@
   - [[Notes|Provenance Notes]]
   - [[Questions|Provenance Questions]]
   - [[Use Cases|Provenance Use Cases]]
+  - [[Extensions|Provenance Extensions]]
   - [[FAQ|Provenance FAQ]]
