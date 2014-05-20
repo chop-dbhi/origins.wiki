@@ -1,4 +1,7 @@
-**Modeling and handling dependent entities**
+- [Asserting dependent entities](#asserting-dependent-entities)
+- [The default namespace](#the-default-namespace)
+
+### Asserting dependent entities
 
 Most commenting systems allow comments to be edited in-place. The following common scenario describes how editing a comment effectively *corrupts* replies.
 
@@ -19,3 +22,7 @@ Provenance data is by definition immutable and thus changes to an *existing* ent
 - Sue's reply(8:27) does not make sense to Bill
 
 It's clear why Sue's reply may not make sense to Bill since he read it after Bob's edit. Bob's edit invalidates his previous comment and implicitly invalidates Sue's reply to the comment since a new version exists. Of course if the first iteration of the comment is viewed, Sue's reply is still valid.
+
+### The default namespace
+
+Attributes, identifiers, and values in a provenance document have qualified names which bounds them to the namespace of their prefix. Namespaces are [defined for a document](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-defaultNamespaceDeclaration) with an optional prefix. Namespaces not bound to a prefix are considered the *default namespace(s)*.
