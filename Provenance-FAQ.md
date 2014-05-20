@@ -9,3 +9,7 @@ These two concepts are not mutually exclusive and possibly complementary. Log re
 The provenance data model defines a derivation relation denoting one entity is derived from another entity in some way. When generating a new entity, the entities it had derived from can be specified which describes it's lineage. When an existing object changes, a new revision is created and the previous is invalidated. A branch is similar except the generated revision is of a separate object.
 
 For example, if object `A` has two revisions `a1` and `a2`, object `B` could be defined with `b1` deriving from `a2`. Although `B` is derived from `A` provenance is stored independently for `A` and `B`.
+
+### Can provenance be used for data modeling?
+
+No. Provenance is about the *activities involved in producing, influencing, or delivering a piece of data or a thing*.
