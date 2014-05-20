@@ -1,5 +1,6 @@
 - [Asserting dependent entities](#asserting-dependent-entities)
 - [The default namespace](#the-default-namespace)
+- [Equivalence is application specific](#equivalence-is-application-specific)
 
 ### Asserting dependent entities
 
@@ -26,3 +27,7 @@ It's clear why Sue's reply may not make sense to Bill since he read it after Bob
 ### The default namespace
 
 Attributes, identifiers, and values in a provenance document have qualified names which bounds them to the namespace of their prefix. Namespaces are [defined for a document](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-defaultNamespaceDeclaration) with an optional prefix. Namespaces not bound to a prefix are considered the *default namespace(s)*.
+
+### Equivalence is application specific
+
+> An application that processes PROV data should handle equivalent instances in the same way. This guideline is necessarily imprecise because "in the same way" is application-specific.
