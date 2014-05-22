@@ -39,11 +39,6 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Specialization](#specialization)
 - [Membership](#membership)
 
-**[Relationships](#relationships)**
-
-- [hadDescription](#haddescription)
-- [hadObject](#hadobject)
-
 ---
 
 ## Core Types
@@ -340,12 +335,3 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 - `(:Membership)<-[:collectionOf]-(c:Collection)`
 - `(:Membership)<-[:memberOf]-(e:Entity)`
-
-## Relationships
-
-### hadObject
-
-
-
-### hadDescription
-
