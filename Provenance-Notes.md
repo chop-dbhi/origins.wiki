@@ -1,6 +1,8 @@
 - [Asserting dependent entities](#asserting-dependent-entities)
 - [The default namespace](#the-default-namespace)
 - [Equivalence is application specific](#equivalence-is-application-specific)
+- [Entity "mutability"](#entity-mutability)
+- [References](#references)
 
 ### Asserting dependent entities
 
@@ -34,8 +36,12 @@ Attributes, identifiers, and values in a provenance document have qualified name
 
 Specifically, PROV does not define constraints for identifiers across bundles (in the same document) nor across documents. See the [response to a public comment](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-482_.28Bundles_and_IDs.29) regarding this issue.
 
-### Entity "Mutability"
+### Entity "mutability"
 
 PROV does not impose a constraint that entities cannot be mutated, however the recommendation is to only mutate attributes that are not relevant to it's provenance. The suggested pattern for representing an entity that changes over time is to use the specialization relation between a *base* entity and it's revisions.
 
 See the [mutable resources note](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-569_.28Mutable_resources.29)
+
+### References
+
+- http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments
