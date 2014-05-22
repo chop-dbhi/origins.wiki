@@ -11,7 +11,7 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 **[Core Types](#core-types)**
 
 - [Object](#object)
-- [Revision](#revision)
+- [Namespace](#namespace)
 
 **[Object Types](#object-types)**
 
@@ -19,34 +19,29 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Activity](#activity)
 - [Agent](#agent)
 - [Bundle](#bundle)
-- [Relationship](#relationship)
+- [Repository](#repository)
 
 **[Relation Types](#relation-types)**
 
-- [wasGeneratedBy](#wasgeneratedby)
-- [wasInformedBy](#wasinformedby)
-- [wasStartedBy](#wasstartedby)
-- [wasEndedBy](#wasendedby)
-- [wasInvalidatedBy](#wasinvalidatedby)
-- [wasDerivedFrom](#wasderivedfrom)
-- [wasAttributedTo](#wasattributedto)
-- [wasAssociatedWith](#wasassociatedwith)
-- [wasInfluencedBy](#wasinfluencedby)
-- [alternateOf](#alternateof)
-- [specializationOf](#specializationof)
-- [actedOnBehalfOf](#actedonbehalfof)
-- [used](#used)
-- [hadMember](#hadmember)
-- [hadSource](#hadsource)
-- [hadTarget](#hadtarget)
-- [hadExpression](#hadexpression)
+- [Generation](#generation)
+- [Usage](#usage)
+- [Communication](#communication)
+- [Start](#start)
+- [End](#end)
+- [Invalidation](#invalidation)
+- [Derivation](#derivation)
+- [Attribution](#attribution)
+- [Association](#association)
+- [Delegation](#delegation)
+- [Influence](#influence)
+- [Alternate](#alternate)
+- [Specialization](#specialization)
+- [Membership](#membership)
+
+**[Relationships](#relationships)**
+
+- [hadDescription](#haddescription)
 - [hadObject](#hadobject)
-- [hadRepository](#hadrepository)
-
-**[Multi-Tenant Types](#multi-tenant-types)**
-
-- [Namespace](#namespace)
-- [Repository](#repository)
 
 ---
 
@@ -134,7 +129,7 @@ See also: [hadObject](#hadobject)
 
 ## Relation Types
 
-Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects.
+Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects. This is a requirement of [hypergraphs](http://en.wikipedia.org/wiki/Hypergraph) which support relating multiple objects. The underlying graph implementation such not formally support hyperedges and thus needs to be modeled as a node.
 
 *Note: the relationship between the two primary objects could be defined with the relation node acting as a supplementary, but this is not being introduced to prevent confusion as to which query pattern to rely on.*
 
@@ -212,7 +207,7 @@ Pre-defined derivation types for the `prov:type` attribute:
 - `(:Derivation)<-[:usedEntityOf]-(e1:Entity)`
 - `(:Derivation)<-[:activityOf]-(a:Activity)`
 - `(:Derivation)<-[:generationOf]-(g2:Generation)`
-- `(:Deriviation)<-[:usageOf]-(u1:Usage)`
+- `(:Derivation)<-[:usageOf]-(u1:Usage)`
 
 ### Attribution
 
@@ -260,8 +255,7 @@ Properties: reflexive, transitive, symmetric
 
 #### Relationships
 
-- `(:Alternate)<-[:targetOf]-(e:Entity)`
-- `(:Alternate)<-[:targetOf]-(e:Entity)`
+- `(:Alternate)<-[:targetOf]-(e:Entity)` (this is the same for both entities involved since the relationship is symmetric)
 
 #### Patterns
 
