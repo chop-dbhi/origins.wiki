@@ -80,7 +80,6 @@ Pre-defined entity types for the `prov:type` attribute:
 - **prov:Collection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection)
 - **prov:EmptyCollection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:emptyCollection)
 - **[prov:Bundle](#bundle)** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:bundle)
-- **[origins:Relationship](#relationship)**
 
 ### Agent
 
