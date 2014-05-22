@@ -19,8 +19,8 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Activity](#activity)
 - [Agent](#agent)
 - [Bundle](#bundle)
-- [Document](#document) *extension*
-- [Repository](#repository) *extension*
+- [Document](#document)
+- [Repository](#repository)
 
 **[Relation Types](#relation-types)**
 
