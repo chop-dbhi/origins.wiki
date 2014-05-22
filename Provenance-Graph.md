@@ -19,6 +19,7 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Activity](#activity)
 - [Agent](#agent)
 - [Bundle](#bundle)
+- [Document](#document)
 - [Repository](#repository)
 
 **[Relation Types](#relation-types)**
@@ -70,15 +71,6 @@ Namespaces are added to the graph when they are first seen. They are extracted f
 - **iri** - The [IRI](http://en.wikipedia.org/wiki/Internationalized_Resource_Identifier) of the namespace
 - **prefix** - The preferred prefix of the namespace
 
-### Document
-
-
-### Revision
-
-A revision is an immutable type that is a representation of an object at some point into time. Revisions are what provenance data is physically tied to, rather than the object itself. Revisions are created whenever an object undergoes the generation event.
-
-Also note that when it is mentioned that "two objects are related", what this translates to is "two objects' revisions are related". That is, relationships are not created between objects themselves, but rather the specific revisions that correctly denote the expression.
-
 ## Object Types
 
 ### Entity
@@ -119,13 +111,67 @@ Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#ter
 
 Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
 
-See also: [hadDescription](#haddescription)
+#### Relationships
+
+- **hadDescription** - Relationship to an object or namespace denoting the [bundle](#bundle) or [document](#document) has a description (expression) of the object.
+
+This relationship makes it possible to import provenance documents and record the structure. The following PROV-N example can expressed as a Cypher statement:
+
+```provn
+document
+    prefix ex <http://example.org/>
+
+    entity(ex:e)
+
+    bundle ex:b
+        activity(ex:a, -, -)
+        wasGeneratedBy(ex:e, ex:a, -)
+    endBundle
+endDocument
+```
+
+```cypher
+// Create namespaces only once
+MERGE (n:Namespace {iri: 'http://example.org'})
+CREATE (d:Document),
+    (e:Entity {`prov:id`: 'e'}),
+    (b:Bundle {`prov:id`: 'b'}),
+    (a:Activity {`prov:id`: 'a'}),
+    (g:Generation),
+
+    // Link objects to relations
+    (e)-[:entityOf]->(g),
+    (a)-[:activityOf]->(g),
+
+    // Link objects bound to namespace; relations are bound implicitly
+    // by association
+    (n)-[:hadObject]->(e),
+    (n)-[:hadObject]->(b),
+    (n)-[:hadObject]->(a),
+
+    // Link statements to document; position is relative to the document
+    (d)-[:hadStatement {position: 0, `prov:id`: 'ex'}]->(n),
+    (d)-[:hadStatement {position: 1, `prov:id`: 'e'}]->(e),
+    (d)-[:hadStatement {position: 2, `prov:id`: 'b'}]->(b),
+      
+    // Link statements to bundle; position is relative to the bundle
+    (b)-[:hadStatement {position: 0, `prov:id`: 'a'}]->(a),
+    (b)-[:hadStatement {position: 1, `prov:id`: 'g'}]->(g);
+```
+
+### Document
+
+Document nodes correspond to provenance documents in formats such as PROV-N, PROV-X, or PROV-O. Descriptions that are defined in the document will be associated with the document node with properties about the structure with respect to the document (such as the ordering of statements).
+
+See [Bundle](#bundle) for how descriptions are linked to the document.
 
 ### Repository
 
 A repository is a named container for objects. Note that revisions, other repositories and namespaces (below) cannot be stored in a repository.
 
-See also: [hadObject](#hadobject)
+#### Relationships
+
+- **hadObject** - Relation between a [repository](#repository) and an [object](#object) denoting the object is contained in the repository.
 
 ## Relation Types
 
@@ -299,52 +345,7 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 ### hadObject
 
-Relation between a [Repository](#repository) and an [Object](#object) denoting the object is contained in the repository.
+
 
 ### hadDescription
 
-Relationship to an object or namespace denoting the [bundle](#bundle) or [document](#document) has a description (expression) of the object.
-
-This relationship makes it possible to import provenance documents and record the structure. The following PROV-N example can expressed as a Cypher statement:
-
-```provn
-document
-    prefix ex <http://example.org/>
-
-    entity(ex:e)
-
-    bundle ex:b
-        activity(ex:a, -, -)
-        wasGeneratedBy(ex:e, ex:a, -)
-    endBundle
-endDocument
-```
-
-```cypher
-// Create namespaces only once
-MERGE (n:Namespace {iri: 'http://example.org'})
-CREATE (d:Document),
-                  (e:Entity {`prov:id`: 'e'}),
-                  (b:Bundle {`prov:id`: 'b'}),
-                  (a:Activity {`prov:id`: 'a'}),
-                  (g:Generation),
-
-                  // Link objects to relations
-                  (e)-[:entityOf]->(g),
-                  (a)-[:activityOf]->(g),
-
-                  // Link objects bound to namespace; relations are bound implicitly
-                  // by association
-                  (n)-[:hadObject]->(e),
-                  (n)-[:hadObject]->(b),
-                  (n)-[:hadObject]->(a),
-
-                  // Link statements to document; position is relative to the document
-                  (d)-[:hadStatement {position: 0, `prov:id`: 'ex'}]->(n),
-                  (d)-[:hadStatement {position: 1, `prov:id`: 'e'}]->(e),
-                  (d)-[:hadStatement {position: 2, `prov:id`: 'b'}]->(b),
-                  
-                  // Link statements to bundle; position is relative to the bundle
-                  (b)-[:hadStatement {position: 0, `prov:id`: 'a'}]->(a),
-                  (b)-[:hadStatement {position: 1, `prov:id`: 'g'}]->(g);
-```
