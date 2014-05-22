@@ -33,3 +33,9 @@ Attributes, identifiers, and values in a provenance document have qualified name
 > An application that processes PROV data should handle equivalent instances in the same way. This guideline is necessarily imprecise because "in the same way" is application-specific.
 
 Specifically, PROV does not define constraints for identifiers across bundles (in the same document) nor across documents. See the [response to a public comment](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-482_.28Bundles_and_IDs.29) regarding this issue.
+
+### Entity "Mutability"
+
+PROV does not impose a constraint that entities cannot be mutated, however the recommendation is to only mutate attributes that are not relevant to it's provenance. The suggested pattern for representing an entity that changes over time is to use the specialization relation between a *base* entity and it's revisions.
+
+See the [mutable resources note](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-569_.28Mutable_resources.29)
