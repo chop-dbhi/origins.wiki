@@ -240,8 +240,8 @@ Corresponds to [Delegation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 #### Relationships
 
-- `(:Delegation)<-[:delegatedBy]-(ag2:Agent)`
-- `(:Delegation)<-[:delegatorOf]-(ag1:Agent)`
+- `(:Delegation)<-[:delegateOf]-(ag2:Agent)`
+- `(:Delegation)<-[:responsibleOf]-(ag1:Agent)`
 - `(:Delegation)<-[:activityOf]-(a:Activity)`
 
 ### Influence
@@ -250,7 +250,7 @@ Corresponds to [Influence](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conce
 
 #### Relationships
 
-- `(:Influence)<-[:influencedBy]-(o)`
+- `(:Influence)<-[:influenceeOf]-(o)`
 - `(:Influence)<-[:influencerOf]-(o)`
 
 ### Alternate
@@ -261,14 +261,14 @@ Properties: reflexive, transitive, symmetric
 
 #### Relationships
 
-- `(:Alternate)<-[:targetOf]-(e:Entity)` (this is the same for both entities involved since the relationship is symmetric)
+- `(:Alternate)<-[:alternateOf]-(e:Entity)` (this is the same for both entities involved since the relationship is symmetric)
 
 #### Patterns
 
 **Alternates of entity**
 
 ```cypher
-MATCH (e:Entity)-[:targetOf]->(:Alternate)<-[:targetOf]-(x:Entity)
+MATCH (e:Entity)-[:alternateOf]->(:Alternate)<-[:alternateOf]-(x:Entity)
 RETURN x
 ```
 
@@ -278,15 +278,15 @@ Corresponds to [Specialization](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#
 
 #### Relationships
 
-- `(:Specialization)<-[:specificOf]-(e:Entity)`
-- `(:Specialization)<-[:generalOf]-(e:Entity)`
+- `(:Specialization)<-[:specificEntityOf]-(e:Entity)`
+- `(:Specialization)<-[:generalEntityOf]-(e:Entity)`
 
 #### Patterns
 
 **Sibling specializations**
 
 ```cypher
-MATCH (i:Entity)-[:specificOf]->(:Specialization)<-[:generalOf]-(:Entity)-[:generalOf]->(:Specialization)<-[:specificOf]-(x:Entity)
+MATCH (i:Entity)-[:specificEntityOf]->(:Specialization)<-[:generalEntityOf]-(:Entity)-[:generalEntityOf]->(:Specialization)<-[:specificEntityOf]-(x:Entity)
 RETURN x
 ```
 
@@ -299,7 +299,7 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 #### Relationships
 
 - `(:Membership)<-[:collectionOf]-(c:Collection)`
-- `(:Membership)<-[:memberOf]-(e:Entity)`
+- `(:Membership)<-[:entityOf]-(e:Entity)`
 
 ## Examples
 
