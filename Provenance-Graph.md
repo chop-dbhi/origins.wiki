@@ -59,12 +59,14 @@ An object is a logical representation of a cumulative set of revisions and relat
 
 All objects are defined under one or more namespaces. Unless otherwise specified, un-prefixed expressions are bound to the default namespace which is the [PROV namespace](http://www.w3.org/ns/prov) (by default).
 
-Namespaces are added to the graph when they are first seen. They are extracted from provenance documents or can be declared using the attribute, `origins:namespace` for an object.
-
 #### Attributes
 
-- **iri** - The [IRI](http://en.wikipedia.org/wiki/Internationalized_Resource_Identifier) of the namespace
-- **prefix** - The preferred prefix of the namespace
+- **uri** - The [URI](http://en.wikipedia.org/wiki/Uniform_resource_identifier)
+- **prefix** - The preferred or default prefix of the namespace
+
+#### Relationships
+
+- `(o)-[:reliesOnSemanticsOf]->(ns:Namespace)` - Relationship that links an object to a namespace it relies on for defining the semantics of one or more properties.
 
 ## Object Types
 
