@@ -39,7 +39,7 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Specialization](#specialization)
 - [Membership](#membership)
 
-**[Examples](#examples)
+**[Examples](#examples)**
 
 - [Document to graph](#document-to-graph)
 
