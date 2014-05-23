@@ -57,7 +57,7 @@ An object is a logical representation of a cumulative set of revisions and relat
 
 ### Namespace
 
-All objects are defined under one or more namespaces. Unless otherwise specified, un-prefixed expressions are bound to the default namespace which is the [PROV namespace](http://www.w3.org/ns/prov) (by default).
+All objects rely on semantics from one or more namespaces for expressing their attributes. Unprefixed attributes are considered *unbound* and their semantics are unknown.
 
 #### Attributes
 
@@ -81,7 +81,7 @@ Pre-defined entity types for the `prov:type` attribute:
 - **prov:Plan** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:plan)
 - **prov:Collection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection)
 - **prov:EmptyCollection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:emptyCollection)
-- **[prov:Bundle](#bundle)** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:bundle)
+- **[prov:Bundle](#bundle)** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:bundle) *(note: although defined here, refer to [Bundle](#bundle) type below for details)*
 
 ### Agent
 
@@ -109,51 +109,11 @@ Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-b
 
 #### Relationships
 
-- **hadDescription** - Relationship to an object or namespace denoting the [bundle](#bundle) or [document](#document) has a description (expression) of the object.
+- **hadDescription** - Relationship to an object or namespace denoting the [bundle](#bundle) has a description of the object.
 
 This relationship makes it possible to import provenance documents and record the structure. The following PROV-N example can expressed as a Cypher statement:
 
-```provn
-document
-    prefix ex <http://example.org/>
-
-    entity(ex:e)
-
-    bundle ex:b
-        activity(ex:a, -, -)
-        wasGeneratedBy(ex:e, ex:a, -)
-    endBundle
-endDocument
-```
-
-```cypher
-// Create namespaces only once
-MERGE (n:Namespace {iri: 'http://example.org'})
-CREATE (d:Document),
-    (e:Entity {`prov:id`: 'e'}),
-    (b:Bundle {`prov:id`: 'b'}),
-    (a:Activity {`prov:id`: 'a'}),
-    (g:Generation),
-
-    // Link objects to relations
-    (e)-[:entityOf]->(g),
-    (a)-[:activityOf]->(g),
-
-    // Link objects bound to namespace; relations are bound implicitly
-    // by association
-    (n)-[:hadObject]->(e),
-    (n)-[:hadObject]->(b),
-    (n)-[:hadObject]->(a),
-
-    // Link statements to document; position is relative to the document
-    (d)-[:hadStatement {position: 0, `prov:id`: 'ex'}]->(n),
-    (d)-[:hadStatement {position: 1, `prov:id`: 'e'}]->(e),
-    (d)-[:hadStatement {position: 2, `prov:id`: 'b'}]->(b),
-      
-    // Link statements to bundle; position is relative to the bundle
-    (b)-[:hadStatement {position: 0, `prov:id`: 'a'}]->(a),
-    (b)-[:hadStatement {position: 1, `prov:id`: 'g'}]->(g);
-```
+See an [example](#document-to-graph) of how a document/bundle is represented as a graph.
 
 ### Document
 
@@ -336,3 +296,61 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 - `(:Membership)<-[:collectionOf]-(c:Collection)`
 - `(:Membership)<-[:memberOf]-(e:Entity)`
+
+## Examples
+
+### Document to Graph
+
+```provn
+document
+    prefix ex <http://example.org/>
+
+    entity(ex:e)
+
+    bundle ex:b
+        activity(ex:a, -, -)
+        wasGeneratedBy(ex:e, ex:a, -)
+    endBundle
+endDocument
+```
+
+```cypher
+// Ensure all namespaces used by this document are created; the
+// prov namespace is implied for the document.
+MERGE
+    (ex:Namespace {uri: 'http://example.org'}),
+    (prov:Namespace {uri: 'http://www.w3.org/ns/prov#'})
+
+// Create nodes and relationships for main provenance data
+CREATE
+    (e:Entity {`prov:id`: 'e'}),
+    (a:Activity {`prov:id`: 'a'}),
+    (g:Generation),
+
+    // Link objects to relations
+    (e)-[:entityOf]->(g),
+    (a)-[:activityOf]->(g),
+
+    // Create document
+    (d:Document, {filename: '/path/to/test.xml'}),
+    (b:Bundle {`prov:id`: 'b'}),
+
+    // Link statements to document
+    (d)-[:hadDescription {`prov:id`: 'ex'}]->(n),
+    (d)-[:hadDescription {`prov:id`: 'e'}]->(e),
+    (d)-[:hadDescription {`prov:id`: 'b'}]->(b),
+      
+    // Link statements to bundle
+    (b)-[:hadDescription {`prov:id`: 'a'}]->(a),
+    (b)-[:hadDescription {`prov:id`: 'g'}]->(g),
+
+    // Finally, link objects to the namespaces they rely on. The prefix
+    // is specified on the relationship since different prefixes may be
+    // used for the same namespace.
+    (e)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
+    (e)-[:semanticsRelyOn {prefix: 'prov'}]->(prov),
+    (a)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
+    (a)-[:semanticsRelyOn {prefix: 'prov'}]->(prov),
+    (b)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
+    (b)-[:semanticsRelyOn {prefix: 'prov'}]->(prov);
+```
