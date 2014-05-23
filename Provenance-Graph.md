@@ -39,6 +39,10 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Specialization](#specialization)
 - [Membership](#membership)
 
+**[Examples](#examples)
+
+- [Document to graph](#document-to-graph)
+
 ---
 
 ## Core Types
@@ -300,6 +304,8 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 ## Examples
 
 ### Document to Graph
+
+A PROV-N document expressed as a graph (using the Cypher language).
 
 ```provn
 document
