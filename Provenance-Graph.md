@@ -337,7 +337,7 @@ CREATE
     (a)-[:activityOf]->(g),
 
     // Create document
-    (d:Document, {filename: '/path/to/test.xml'}),
+    (d:Document {filename: '/path/to/test.xml'}),
     (b:Bundle {`prov:id`: 'b'}),
 
     // Link statements to document
