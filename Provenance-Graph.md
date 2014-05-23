@@ -323,9 +323,8 @@ endDocument
 ```cypher
 // Ensure all namespaces used by this document are created; the
 // prov namespace is implied for the document.
-MERGE
-    (ex:Namespace {uri: 'http://example.org'}),
-    (prov:Namespace {uri: 'http://www.w3.org/ns/prov#'})
+MERGE (ex:Namespace {uri: 'http://example.org'})
+MERGE (prov:Namespace {uri: 'http://www.w3.org/ns/prov#'})
 
 // Create nodes and relationships for main provenance data
 CREATE
