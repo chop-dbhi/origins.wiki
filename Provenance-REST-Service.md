@@ -15,7 +15,7 @@ RESTful service layer on top of the [[Provenance Graph]].
 ```bash
 curl -x POST /api/accounts/ \
      -H "Content-Type: application/json" \
-     -d '{"email": "b@devel.io", "namespace": "bruth"}' 
+     -d '{"email": "bob@acme.com", "namespace": "bob"}'
 ```
 
 **Request**
@@ -62,6 +62,8 @@ curl -X POST /api/tokens/ \
 - 409 Conflict
     - `message` - token with label already exists
 
+## Namespaces
+
 ### Create namespace
 
 ```bash
@@ -87,10 +89,10 @@ curl -X POST /api/namespaces/ \
 ### Create repository
 
 ```bash
-curl -X POST /api/namespaces/bruth/repos/ \
+curl -X POST /api/namespaces/acme/repos/ \
      -H "Api-Token: def456" \
      -H "Content-Type: application/json" \
-     -d '{"name": "notes"}'
+     -d '{"name": "products"}'
 ```
 
 **Request**
@@ -107,7 +109,7 @@ curl -X POST /api/namespaces/bruth/repos/ \
 ### Import data into repository
 
 ```bash
-curl -X POST /api/namespaces/bruth/repos/varify/ \
+curl -X POST /api/namespaces/acme/repos/products/ \
      -H "Api-Token: def456" \
      -H "Content-Type: application/json" \
      -d @data.json
