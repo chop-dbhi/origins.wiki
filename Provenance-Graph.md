@@ -53,15 +53,14 @@ An object is a logical representation of a cumulative set of revisions and relat
 
 #### Attributes
 
-- **origins:id** - Application-supplied object identifier that can be used for identification of objects in some context. The semantics and uniqueness of this identifier are not defined.
 - **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when it is created.
-- **origins:namespace** - The declared namespace of this object. Although `origins:id` could be qualified URI, the namespace could be ambiguous if the term is not defined at the root of the domain. For example, a URI of *http://example.org/foo/bar* could have a namespace and ID of *http://example.org/* and *foo/bar* or *http://example.org/foo/* and *bar*.
+- **origins:oid** - Application-supplied object identifier. 
 - **origins:sha1** - The SHA1 hash of this object's properties. This is generated based on JSON-encoding of the properties. Note that only non-Origins properties are considered.
 - **origins:timestamp** - Time in milliseconds since Epoch. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage events. If the prior times are not specified, this timestamp *could* be used as a rule of thumb for when an activity or event occurred, but should not be relied on.
 
 ### Namespace
 
-All objects rely on semantics from one or more namespaces for expressing their attributes. Unprefixed attributes are considered *unbound* and their semantics are unknown.
+All objects rely on semantics from one or more namespaces for expressing their attributes. Unprefixed attributes default to the namespace the object itself is defined in (the repository).
 
 #### Attributes
 
