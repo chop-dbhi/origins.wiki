@@ -144,8 +144,8 @@ Corresponds to [Generation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 #### Relationships
 
-- `(:Generation)<-[:entityOf]-(e:Entity)`
-- `(:Generation)<-[:activityOf]-(a:Activity)`
+- `(:Generation)-[:entity]->(e:Entity)`
+- `(:Generation)-[:activity]->(a:Activity)`
 
 ### Usage
 
@@ -153,8 +153,8 @@ Corresponds to [Usage](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-u
 
 #### Relationships
 
-- `(:Usage)<-[:activityOf]-(a:Activity)`
-- `(:Usage)<-[:entityOf]-(e:Entity)`
+- `(:Usage)-[:activity]->(a:Activity)`
+- `(:Usage)-[:entity]->(e:Entity)`
 
 ### Communication
 
@@ -162,8 +162,8 @@ Corresponds to [Communication](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#c
 
 #### Relationships
 
-- `(:Communication)<-[:informedBy]-(a2:Activity)`
-- `(:Communication)<-[:informantOf]-(a1:Activity)`
+- `(:Communication)-[:informed]->(a2:Activity)`
+- `(:Communication)-[:informant]->(a1:Activity)`
 
 ### Start
 
@@ -171,9 +171,9 @@ Corresponds to [Start](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-s
 
 #### Relationships
 
-- `(:Start)<-[:activityOf]-(a2:Activity)`
-- `(:Start)<-[:triggerOf]-(e:Entity)`
-- `(:Start)<-[:starterOf]-(a1:Activity)`
+- `(:Start)-[:activity]->(a2:Activity)`
+- `(:Start)-[:trigger]->(e:Entity)`
+- `(:Start)-[:starter]->(a1:Activity)`
 
 ### End
 
@@ -181,9 +181,9 @@ Corresponds to [End](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-end
 
 #### Relationships
 
-- `(:End)<-[:activityOf]-(a2:Activity)`
-- `(:End)<-[:triggerOf]-(e:Entity)`
-- `(:End)<-[:enderOf]-(a1:Activity)`
+- `(:End)-[:activity]->(a2:Activity)`
+- `(:End)-[:trigger]->(e:Entity)`
+- `(:End)-[:ender]->(a1:Activity)`
 
 ### Invalidation
 
@@ -191,8 +191,8 @@ Corresponds to [Invalidation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#co
 
 #### Relationships
 
-- `(:Invalidation)<-[:entityOf]-(e:Entity)`
-- `(:Invalidation)<-[:activityOf]-(a:Activity)`
+- `(:Invalidation)-[:entity]->(e:Entity)`
+- `(:Invalidation)-[:activity]->(a:Activity)`
 
 ### Derivation
 
@@ -208,11 +208,11 @@ Pre-defined derivation types for the `prov:type` attribute:
 
 #### Relationships
 
-- `(:Derivation)<-[:generatedEntityOf]-(e2:Entity)`
-- `(:Derivation)<-[:usedEntityOf]-(e1:Entity)`
-- `(:Derivation)<-[:activityOf]-(a:Activity)`
-- `(:Derivation)<-[:generationOf]-(g2:Generation)`
-- `(:Derivation)<-[:usageOf]-(u1:Usage)`
+- `(:Derivation)-[:generatedEntity]->(e2:Entity)`
+- `(:Derivation)-[:usedEntity]->(e1:Entity)`
+- `(:Derivation)-[:activity]->(a:Activity)`
+- `(:Derivation)-[:generation]->(g2:Generation)`
+- `(:Derivation)-[:usage]->(u1:Usage)`
 
 ### Attribution
 
@@ -220,8 +220,8 @@ Corresponds to [Attribution](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#con
 
 #### Relationships
 
-- `(:Attribution)<-[:entityOf]-(e:Entity)`
-- `(:Attribution)<-[:agentOf]-(ag:Agent)`
+- `(:Attribution)-[:entity]->(e:Entity)`
+- `(:Attribution)-[:agent]->(ag:Agent)`
 
 ### Association
 
@@ -229,9 +229,9 @@ Corresponds to [Association](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#con
 
 #### Relationships
 
-- `(:Association)<-[:activityOf]-(a:Activity)`
-- `(:Association)<-[:agentOf]-(ag:Agent)`
-- `(:Association)<-[:planOf]-(pl:Plan)`
+- `(:Association)-[:activity]->(a:Activity)`
+- `(:Association)-[:agent]->(ag:Agent)`
+- `(:Association)-[:plan]->(pl:Plan)`
 
 ### Delegation
 
@@ -239,9 +239,9 @@ Corresponds to [Delegation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 #### Relationships
 
-- `(:Delegation)<-[:delegateOf]-(ag2:Agent)`
-- `(:Delegation)<-[:responsibleOf]-(ag1:Agent)`
-- `(:Delegation)<-[:activityOf]-(a:Activity)`
+- `(:Delegation)-[:delegate]->(ag2:Agent)`
+- `(:Delegation)-[:responsible]->(ag1:Agent)`
+- `(:Delegation)-[:activity]->(a:Activity)`
 
 ### Influence
 
@@ -249,8 +249,8 @@ Corresponds to [Influence](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conce
 
 #### Relationships
 
-- `(:Influence)<-[:influenceeOf]-(o)`
-- `(:Influence)<-[:influencerOf]-(o)`
+- `(:Influence)-[:influencee]->(o)`
+- `(:Influence)-[:influencer]->(o)`
 
 ### Alternate
 
@@ -260,7 +260,8 @@ Properties: reflexive, transitive, symmetric
 
 #### Relationships
 
-- `(:Alternate)<-[:alternateOf]-(e:Entity)` (this is the same for both entities involved since the relationship is symmetric)
+- `(:Alternate)-[:alternate1]->(e1:Entity)`
+- `(:Alternate)-[:alternate2]->(e2:Entity)`
 
 #### Patterns
 
@@ -277,8 +278,8 @@ Corresponds to [Specialization](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#
 
 #### Relationships
 
-- `(:Specialization)<-[:specificEntityOf]-(e:Entity)`
-- `(:Specialization)<-[:generalEntityOf]-(e:Entity)`
+- `(:Specialization)-[:specificEntity]->(e1:Entity)`
+- `(:Specialization)-[:generalEntity]->(e2:Entity)`
 
 #### Patterns
 
@@ -297,8 +298,8 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 #### Relationships
 
-- `(:Membership)<-[:collectionOf]-(c:Collection)`
-- `(:Membership)<-[:entityOf]-(e:Entity)`
+- `(:Membership)-[:collection]->(c:Collection)`
+- `(:Membership)-[:entity]->(e:Entity)`
 
 ## Examples
 
