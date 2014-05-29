@@ -11,11 +11,9 @@ RESTful service layer on top of the [[Provenance Graph]] providing additional st
 
 ### Create user
 
-```bash
-curl -x POST /api/users/ \
-     -H "Content-Type: application/json" \
-     -d '{"email": "bob@acme.com", "username": "bob"}'
-```
+**URL**
+
+- `/api/users/`
 
 **Request**
 
@@ -29,11 +27,20 @@ curl -x POST /api/users/ \
 - 409 Conflict
     - `message` - email address already registered or username conflict
 
-### Verify user
+**Example**
+
 
 ```bash
-curl -X GET /api/verify/users/abc123/
+curl -x POST /api/users/ \
+     -H "Content-Type: application/json" \
+     -d '{"email": "bob@acme.com", "username": "bob"}'
 ```
+
+### Verify user
+
+**URL**
+
+- `/api/verify/users/:hash/`
 
 **Responses**
 
@@ -41,16 +48,20 @@ curl -X GET /api/verify/users/abc123/
     - `token` - API token to authenticate requests. This is required in all subsequent requests.
 - 404 Not Found
 
+**Example**
+
+```bash
+curl -X GET /api/verify/users/abc123/
+```
+
 ### Create token
 
 Creates a new token associated with the account. This is useful for setting up repeatable processes that relies on the user's permissions.
 
-```bash
-curl -X POST /api/tokens/ \
-     -H "Api-Token: def456" \
-     -H "Content-Type: application/json" \
-     -d '{"name": "service"}'
-```
+**URL**
+
+- `/api/users/:username/tokens/`
+- `/api/tokens/` (relative)
 
 **Request**
 
@@ -63,16 +74,23 @@ curl -X POST /api/tokens/ \
 - 409 Conflict
     - `message` - token with label already exists
 
+**Example**
+
+```bash
+curl -X POST /api/tokens/ \
+     -H "Api-Token: def456" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "service"}'
+```
+
 ## Repositories
 
 ### Create repository
 
-```bash
-curl -X POST /api/users/bob/repos/ \
-     -H "Api-Token: def456" \
-     -H "Content-Type: application/json" \
-     -d '{"name": "papers"}'
-```
+**URL**
+
+- `/api/users/:username/repos/`
+- `/api/repos/` (relative)
 
 **Request**
 
@@ -84,7 +102,27 @@ curl -X POST /api/users/bob/repos/ \
 - 409 Conflict
     - `message` - Repository with that name already exists
 
+**Example**
+
+```bash
+curl -X POST /api/users/bob/repos/ \
+     -H "Api-Token: def456" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "papers"}'
+```
+
 ### Import data into repository
+
+**URL**
+
+- `/api/users/:username/repos/:reponame/`
+- `/api/repos/:reponame/`
+
+**Responses**
+
+- 200 OK
+
+**Example**
 
 ```bash
 curl -X POST /api/users/bob/repos/papers/ \
@@ -92,7 +130,3 @@ curl -X POST /api/users/bob/repos/papers/ \
      -H "Content-Type: application/json" \
      -d @data.json
 ```
-
-**Responses**
-
-- 200 OK
