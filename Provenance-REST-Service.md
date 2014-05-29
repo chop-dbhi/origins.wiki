@@ -1,59 +1,60 @@
 ## Overview
 
-RESTful service layer on top of the [[Provenance Graph]].
+RESTful service layer on top of the [[Provenance Graph]] providing additional structure for organizing objects in repositories, creating accounts, 
 
-- [Accounts](#accounts)
-- [Namespaces](#namespaces)
+- [Users](#users)
 - [Repositories](#repositories)
 
 ---
 
-## Accounts
+## Users
 
-### Create account
+### Create user
 
 ```bash
-curl -x POST /api/accounts/ \
+curl -x POST /api/users/ \
      -H "Content-Type: application/json" \
-     -d '{"email": "bob@acme.com", "namespace": "bob"}'
+     -d '{"email": "bob@acme.com", "username": "bob"}'
 ```
 
 **Request**
 
 - `email` - email address of account
-- `namespace` - default namespace for account
+- `username` - username of account (also treated as relative namespace)
 
 **Responses**
 
 - 200 OK
-    - `message` - email verification link has been emailed
+    - `message` - email verification link has been sent
 - 409 Conflict
-    - `message` - email address already registered or namespace taken
+    - `message` - email address already registered or username conflict
 
-**Verify account**
+### Verify user
 
 ```bash
-curl -X GET /api/accounts/verify/abc123/
+curl -X GET /api/verify/users/abc123/
 ```
 
 **Responses**
 
 - 200 OK
-    - `token` - API token to authenticate requests
+    - `token` - API token to authenticate requests. This is required in all subsequent requests.
 - 404 Not Found
 
 ### Create token
+
+Creates a new token associated with the account. This is useful for setting up repeatable processes that relies on the user's permissions.
 
 ```bash
 curl -X POST /api/tokens/ \
      -H "Api-Token: def456" \
      -H "Content-Type: application/json" \
-     -d '{"label": "service"}'
+     -d '{"name": "service"}'
 ```
 
 **Request**
 
-- `label` - A unique label for the token
+- `name` - A unique name for the token
 
 **Responses**
 
@@ -62,43 +63,20 @@ curl -X POST /api/tokens/ \
 - 409 Conflict
     - `message` - token with label already exists
 
-## Namespaces
-
-### Create namespace
-
-```bash
-curl -X POST /api/namespaces/ \
-     -H "Api-Token: def456" \
-     -H "Content-Type: application/json" \
-     -d '{"name": "acme"}'
-```
-
-**Request**
-
-- `name` - Unique name of namespace
-- `public` - Boolean if the namespace will be publicly visible (default to `true`). 
-
-**Responses**
-
-- 200 OK
-- 409 Conflict
-    - `message` - namespace already exists
-
 ## Repositories
 
 ### Create repository
 
 ```bash
-curl -X POST /api/namespaces/acme/repos/ \
+curl -X POST /api/users/bob/repos/ \
      -H "Api-Token: def456" \
      -H "Content-Type: application/json" \
-     -d '{"name": "products"}'
+     -d '{"name": "papers"}'
 ```
 
 **Request**
 
 - `name` - Repository name
-- `description` - Description
 
 **Responses**
 
@@ -109,7 +87,7 @@ curl -X POST /api/namespaces/acme/repos/ \
 ### Import data into repository
 
 ```bash
-curl -X POST /api/namespaces/acme/repos/products/ \
+curl -X POST /api/users/bob/repos/papers/ \
      -H "Api-Token: def456" \
      -H "Content-Type: application/json" \
      -d @data.json
