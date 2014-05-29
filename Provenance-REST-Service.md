@@ -1,6 +1,6 @@
 ## Overview
 
-RESTful service layer on top of the [[Provenance Graph]] providing additional structure for organizing objects in repositories, creating accounts, 
+RESTful service layer on top of the [[Provenance Graph]] providing additional structure for organizing objects in repositories and creating user accounts.
 
 - [Users](#users)
 - [Repositories](#repositories)
