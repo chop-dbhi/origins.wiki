@@ -8,19 +8,17 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 
 *All attributes that apply to these types are stored as properties on nodes or relationships.*
 
-**[Core Types](#core-types)**
+**[Operational Types](#operational-types)**
 
-- [Object](#object)
 - [Namespace](#namespace)
+- [Document](#document)
+- [Bundle](#bundle)
 
 **[Object Types](#object-types)**
 
 - [Entity](#entity)
 - [Activity](#activity)
 - [Agent](#agent)
-- [Bundle](#bundle)
-- [Document](#document)
-- [Repository](#repository)
 
 **[Relation Types](#relation-types)**
 
@@ -45,22 +43,11 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 
 ---
 
-## Core Types
-
-### Object
-
-An object is a logical representation of a cumulative set of revisions and related provenance. It consists only of an identifier and is the primary entry point for all of an object's provenance. Note, the *Object* type is not intended to be used directly as it has no semantics in the PROV data model, but acts as an *interface* for specific object types.
-
-#### Attributes
-
-- **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when it is created.
-- **origins:oid** - Application-supplied object identifier. 
-- **origins:sha1** - The SHA1 hash of this object's properties. This is generated based on JSON-encoding of the properties. Note that only non-Origins properties are considered.
-- **origins:timestamp** - Time in milliseconds since Epoch. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage events. If the prior times are not specified, this timestamp *could* be used as a rule of thumb for when an activity or event occurred, but should not be relied on.
+## Operational Types
 
 ### Namespace
 
-All objects rely on semantics from one or more namespaces for expressing their attributes. Unprefixed attributes default to the namespace the object itself is defined in (the repository).
+All objects rely on semantics from one or more namespaces for expressing their attributes.
 
 #### Attributes
 
@@ -71,7 +58,32 @@ All objects rely on semantics from one or more namespaces for expressing their a
 
 - `(o)-[:reliesOnSemanticsOf]->(ns:Namespace)` - Relationship that links an object to a namespace it relies on for defining the semantics of one or more properties.
 
+### Document
+
+Document nodes correspond to provenance documents in formats such as PROV-N, PROV-X, or PROV-O. Descriptions that are defined in the document will be associated with the document node.
+
+#### Relationships
+
+- **hadDescription** - Relationship to a provenance description this document defines. This relationship ensures the source of the descriptions imported from documents are not lost. See an [example](#document-to-graph) of how a document/bundle is represented as a graph.
+
+See also [Bundle](#bundle).
+
+### Bundle
+
+Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
+
+Bundles supports the `hadDescription` relationship like [documents](#document) since they are containers for provenance descriptions.
+
 ## Object Types
+
+An object is a logical representation of a "permanent" node (permanode) with all linked provenance data. The permanode could be an existing node in the graph or a separate node whose identity is equal to the node of interest. The latter structure is recommended in the case the permanode would be deleted by another domain.
+
+#### Attributes
+
+- **origins:id** - Application-supplied object identifier.
+- **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when it is created.
+- **origins:sha1** - The SHA1 hash of this object's properties. This is generated based on JSON-encoding of the properties. Note that only non-Origins properties are considered.
+- **origins:timestamp** - Time in milliseconds since Epoch this node was created. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage events.
 
 ### Entity
 
@@ -106,32 +118,6 @@ Pre-defined agent types for the `prov:type` attribute:
 
 Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-activity) as defined in the PROV-DM document.
 
-### Bundle
-
-Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
-
-#### Relationships
-
-- **hadDescription** - Relationship to an object or namespace denoting the [bundle](#bundle) has a description of the object.
-
-This relationship makes it possible to import provenance documents and record the structure. The following PROV-N example can expressed as a Cypher statement:
-
-See an [example](#document-to-graph) of how a document/bundle is represented as a graph.
-
-### Document
-
-Document nodes correspond to provenance documents in formats such as PROV-N, PROV-X, or PROV-O. Descriptions that are defined in the document will be associated with the document node with properties about the structure with respect to the document (such as the ordering of statements).
-
-See [Bundle](#bundle) for how descriptions are linked to the document.
-
-### Repository
-
-A repository is a named container for objects. Note that revisions, other repositories and namespaces (below) cannot be stored in a repository.
-
-#### Relationships
-
-- **hadObject** - Relation between a [repository](#repository) and an [object](#object) denoting the object is contained in the repository.
-
 ## Relation Types
 
 Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects. This is a requirement of [hypergraphs](http://en.wikipedia.org/wiki/Hypergraph) which support relating multiple objects. The underlying graph implementation such not formally support hyperedges and thus needs to be modeled as a node.
@@ -144,8 +130,8 @@ Corresponds to [Generation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 #### Relationships
 
-- `(:Generation)-[:entity]->(e:Entity)`
-- `(:Generation)-[:activity]->(a:Activity)`
+- `(:Generation)-[:entity]->(:Entity)`
+- `(:Generation)-[:activity]->(:Activity)`
 
 ### Usage
 
@@ -153,8 +139,8 @@ Corresponds to [Usage](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-u
 
 #### Relationships
 
-- `(:Usage)-[:activity]->(a:Activity)`
-- `(:Usage)-[:entity]->(e:Entity)`
+- `(:Usage)-[:activity]->(:Activity)`
+- `(:Usage)-[:entity]->(:Entity)`
 
 ### Communication
 
@@ -162,8 +148,8 @@ Corresponds to [Communication](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#c
 
 #### Relationships
 
-- `(:Communication)-[:informed]->(a2:Activity)`
-- `(:Communication)-[:informant]->(a1:Activity)`
+- `(:Communication)-[:informed]->(:Activity)`
+- `(:Communication)-[:informant]->(:Activity)`
 
 ### Start
 
@@ -171,9 +157,9 @@ Corresponds to [Start](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-s
 
 #### Relationships
 
-- `(:Start)-[:activity]->(a2:Activity)`
-- `(:Start)-[:trigger]->(e:Entity)`
-- `(:Start)-[:starter]->(a1:Activity)`
+- `(:Start)-[:activity]->(:Activity)`
+- `(:Start)-[:trigger]->(:Entity)`
+- `(:Start)-[:starter]->(:Activity)`
 
 ### End
 
@@ -181,9 +167,9 @@ Corresponds to [End](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-end
 
 #### Relationships
 
-- `(:End)-[:activity]->(a2:Activity)`
-- `(:End)-[:trigger]->(e:Entity)`
-- `(:End)-[:ender]->(a1:Activity)`
+- `(:End)-[:activity]->(:Activity)`
+- `(:End)-[:trigger]->(:Entity)`
+- `(:End)-[:ender]->(:Activity)`
 
 ### Invalidation
 
@@ -191,8 +177,8 @@ Corresponds to [Invalidation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#co
 
 #### Relationships
 
-- `(:Invalidation)-[:entity]->(e:Entity)`
-- `(:Invalidation)-[:activity]->(a:Activity)`
+- `(:Invalidation)-[:entity]->(:Entity)`
+- `(:Invalidation)-[:activity]->(:Activity)`
 
 ### Derivation
 
@@ -208,11 +194,11 @@ Pre-defined derivation types for the `prov:type` attribute:
 
 #### Relationships
 
-- `(:Derivation)-[:generatedEntity]->(e2:Entity)`
-- `(:Derivation)-[:usedEntity]->(e1:Entity)`
-- `(:Derivation)-[:activity]->(a:Activity)`
-- `(:Derivation)-[:generation]->(g2:Generation)`
-- `(:Derivation)-[:usage]->(u1:Usage)`
+- `(:Derivation)-[:generatedEntity]->(:Entity)`
+- `(:Derivation)-[:usedEntity]->(:Entity)`
+- `(:Derivation)-[:activity]->(:Activity)`
+- `(:Derivation)-[:generation]->(:Generation)`
+- `(:Derivation)-[:usage]->(:Usage)`
 
 ### Attribution
 
@@ -220,8 +206,8 @@ Corresponds to [Attribution](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#con
 
 #### Relationships
 
-- `(:Attribution)-[:entity]->(e:Entity)`
-- `(:Attribution)-[:agent]->(ag:Agent)`
+- `(:Attribution)-[:entity]->(:Entity)`
+- `(:Attribution)-[:agent]->(:Agent)`
 
 ### Association
 
@@ -229,9 +215,9 @@ Corresponds to [Association](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#con
 
 #### Relationships
 
-- `(:Association)-[:activity]->(a:Activity)`
-- `(:Association)-[:agent]->(ag:Agent)`
-- `(:Association)-[:plan]->(pl:Plan)`
+- `(:Association)-[:activity]->(:Activity)`
+- `(:Association)-[:agent]->(:Agent)`
+- `(:Association)-[:plan]->(:Plan)`
 
 ### Delegation
 
@@ -239,9 +225,9 @@ Corresponds to [Delegation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 
 #### Relationships
 
-- `(:Delegation)-[:delegate]->(ag2:Agent)`
-- `(:Delegation)-[:responsible]->(ag1:Agent)`
-- `(:Delegation)-[:activity]->(a:Activity)`
+- `(:Delegation)-[:delegate]->(:Agent)`
+- `(:Delegation)-[:responsible]->(:Agent)`
+- `(:Delegation)-[:activity]->(:Activity)`
 
 ### Influence
 
@@ -260,17 +246,8 @@ Properties: reflexive, transitive, symmetric
 
 #### Relationships
 
-- `(:Alternate)-[:alternate1]->(e1:Entity)`
-- `(:Alternate)-[:alternate2]->(e2:Entity)`
-
-#### Patterns
-
-**Alternates of entity**
-
-```cypher
-MATCH (e:Entity)-[:alternateOf]->(:Alternate)<-[:alternateOf]-(x:Entity)
-RETURN x
-```
+- `(:Alternate)-[:alternate1]->(:Entity)`
+- `(:Alternate)-[:alternate2]->(:Entity)`
 
 ### Specialization
 
@@ -278,17 +255,8 @@ Corresponds to [Specialization](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#
 
 #### Relationships
 
-- `(:Specialization)-[:specificEntity]->(e1:Entity)`
-- `(:Specialization)-[:generalEntity]->(e2:Entity)`
-
-#### Patterns
-
-**Sibling specializations**
-
-```cypher
-MATCH (i:Entity)-[:specificEntityOf]->(:Specialization)<-[:generalEntityOf]-(:Entity)-[:generalEntityOf]->(:Specialization)<-[:specificEntityOf]-(x:Entity)
-RETURN x
-```
+- `(:Specialization)-[:specificEntity]->(:Entity)`
+- `(:Specialization)-[:generalEntity]->(:Entity)`
 
 ### Membership
 
@@ -298,8 +266,8 @@ When used with a [Relationship](#relationship), this denotes an undirected relat
 
 #### Relationships
 
-- `(:Membership)-[:collection]->(c:Collection)`
-- `(:Membership)-[:entity]->(e:Entity)`
+- `(:Membership)-[:collection]->(:Collection)`
+- `(:Membership)-[:entity]->(:Entity)`
 
 ## Examples
 
@@ -333,29 +301,27 @@ CREATE
     (g:Generation),
 
     // Link objects to relations
-    (e)-[:entityOf]->(g),
-    (a)-[:activityOf]->(g),
+    (g)-[:entity]->(e),
+    (g)-[:activity]->(a),
 
     // Create document
     (d:Document {filename: '/path/to/test.xml'}),
     (b:Bundle {`prov:id`: 'b'}),
 
     // Link statements to document
-    (d)-[:hadDescription {`prov:id`: 'ex'}]->(n),
-    (d)-[:hadDescription {`prov:id`: 'e'}]->(e),
-    (d)-[:hadDescription {`prov:id`: 'b'}]->(b),
+    (d)-[:hadDescription {`prov:id`: 'ex'}]->(ex),
+    (d)-[:hadDescription {`prov:id`: 'ex:e'}]->(e),
+    (d)-[:hadDescription {`prov:id`: 'ex:b'}]->(b),
       
     // Link statements to bundle
-    (b)-[:hadDescription {`prov:id`: 'a'}]->(a),
-    (b)-[:hadDescription {`prov:id`: 'g'}]->(g),
+    (b)-[:hadDescription {`prov:id`: 'ex:a'}]->(a),
+    (b)-[:hadDescription]->(g),
 
-    // Finally, link objects to the namespaces they rely on. The prefix
-    // is specified on the relationship since different prefixes may be
-    // used for the same namespace.
-    (e)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
-    (e)-[:semanticsRelyOn {prefix: 'prov'}]->(prov),
-    (a)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
-    (a)-[:semanticsRelyOn {prefix: 'prov'}]->(prov),
-    (b)-[:semanticsRelyOn {prefix: 'ex'}]->(ex),
-    (b)-[:semanticsRelyOn {prefix: 'prov'}]->(prov);
+    // Link objects to the namespaces they rely on
+    (e)-[:semanticsRelyOn]->(ex),
+    (e)-[:semanticsRelyOn]->(prov),
+    (a)-[:semanticsRelyOn]->(ex),
+    (a)-[:semanticsRelyOn]->(prov),
+    (b)-[:semanticsRelyOn]->(ex),
+    (b)-[:semanticsRelyOn]->(prov);
 ```
