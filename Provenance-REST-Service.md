@@ -116,7 +116,7 @@ curl -X POST /api/users/bob/repos/ \
 **URL**
 
 - `/api/users/:username/repos/:reponame/`
-- `/api/repos/:reponame/`
+- `/api/repos/:reponame/` (relative)
 
 **Responses**
 
