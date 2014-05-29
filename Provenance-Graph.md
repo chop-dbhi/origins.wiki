@@ -78,6 +78,8 @@ Bundles supports the `hadDescription` relationship like [documents](#document) s
 
 An object is a logical representation of a "permanent" node (permanode) with all linked provenance data. The permanode could be an existing node in the graph or a separate node whose identity is equal to the node of interest. The latter structure is recommended in the case the permanode would be deleted by another domain.
 
+![Permanode Example](https://raw.githubusercontent.com/cbmi/origins/provenance/diagrams/provenance-permanode.png)
+
 #### Attributes
 
 - **origins:id** - Application-supplied object identifier.
