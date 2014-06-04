@@ -1,7 +1,5 @@
 ### Object-centric
 
-*Most of queries will go through the object's entities, e.g. `(o:Object)<-[:specializationOf]-(e:Entity)-[r]-(a:Activity)`*
-
 - How *active* is this object?
     - General timeline
 - How often does an object change?
