@@ -270,7 +270,7 @@ Corresponds to [Membership](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#conc
 - `(:Membership)-[:collection]->(:Collection)`
 - `(:Membership)-[:entity]->(:Entity)`
 
-### Dependent
+### Dependence
 
 *Origins extension*
 
