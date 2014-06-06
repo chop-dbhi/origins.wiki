@@ -22,7 +22,7 @@ RESTful service layer on top of the [[Provenance Graph]] providing additional st
 
 **Responses**
 
-- 200 OK
+- 201 Created
     - `message` - email verification link has been sent
 - 409 Conflict
     - `message` - email address already registered or username conflict
@@ -40,7 +40,7 @@ curl -x POST /api/users/ \
 
 **URL**
 
-- `/api/verify/users/:hash/`
+- `/api/verify/users/<hash>/`
 
 **Responses**
 
@@ -60,7 +60,7 @@ Creates a new token associated with the account. This is useful for setting up r
 
 **URL**
 
-- `/api/users/:username/tokens/`
+- `/api/users/<user>/tokens/`
 - `/api/tokens/` (relative)
 
 **Request**
@@ -69,7 +69,7 @@ Creates a new token associated with the account. This is useful for setting up r
 
 **Responses**
 
-- 200 OK
+- 201 Created
     - `token` - created API token
 - 409 Conflict
     - `message` - token with label already exists
@@ -89,7 +89,7 @@ curl -X POST /api/tokens/ \
 
 **URL**
 
-- `/api/users/:username/repos/`
+- `/api/users/<user>/repos/`
 - `/api/repos/` (relative)
 
 **Request**
@@ -98,7 +98,7 @@ curl -X POST /api/tokens/ \
 
 **Responses**
 
-- 200 OK
+- 201 Created
 - 409 Conflict
     - `message` - Repository with that name already exists
 
@@ -115,8 +115,8 @@ curl -X POST /api/users/bob/repos/ \
 
 **URL**
 
-- `/api/users/:username/repos/:reponame/`
-- `/api/repos/:reponame/` (relative)
+- `/api/users/<user>/repos/<repo>/`
+- `/api/repos/<repo>/` (relative)
 
 **Responses**
 
