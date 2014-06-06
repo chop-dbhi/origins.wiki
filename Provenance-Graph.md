@@ -36,6 +36,7 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Alternate](#alternate)
 - [Specialization](#specialization)
 - [Membership](#membership)
+- [Dependence](#dependence)
 
 **[Examples](#examples)**
 
@@ -264,12 +265,21 @@ Corresponds to [Specialization](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#
 
 Corresponds to [Membership](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-membership) as defined in the PROV-DM document.
 
-When used with a [Relationship](#relationship), this denotes an undirected relationship with the member.
-
 #### Relationships
 
 - `(:Membership)-[:collection]->(:Collection)`
 - `(:Membership)-[:entity]->(:Entity)`
+
+### Dependent
+
+*Origins extension*
+
+Corresponds to [Dependence](https://github.com/cbmi/origins/wiki/Provenance-Extensions#dependence) as defined by Origins.
+
+#### Relationships
+
+- `(:Dependence)-[:dependent]->(:Entity)`
+- `(:Dependence)-[:dependency]->(:Entity)`
 
 ## Examples
 
@@ -320,10 +330,10 @@ CREATE
     (b)-[:hadDescription]->(g),
 
     // Link objects to the namespaces they rely on
-    (e)-[:semanticsRelyOn]->(ex),
-    (e)-[:semanticsRelyOn]->(prov),
-    (a)-[:semanticsRelyOn]->(ex),
-    (a)-[:semanticsRelyOn]->(prov),
-    (b)-[:semanticsRelyOn]->(ex),
-    (b)-[:semanticsRelyOn]->(prov);
+    (e)-[:hadSemanticsFrom]->(ex),
+    (e)-[:hadSemanticsFrom]->(prov),
+    (a)-[:hadSemanticsFrom]->(ex),
+    (a)-[:hadSemanticsFrom]->(prov),
+    (b)-[:hadSemanticsFrom]->(ex),
+    (b)-[:hadSemanticsFrom]->(prov);
 ```
