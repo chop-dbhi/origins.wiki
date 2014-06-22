@@ -1,3 +1,5 @@
+- [[Home]]
+- [[Resource Backends]]
 - [[Provenance]]
   - [[Graph|Provenance Graph]]
   - [[Notes|Provenance Notes]]
