@@ -1,10 +1,22 @@
 A **resource backend** is composed of a *client* and a set of classes for each structural component in the metadata, such as *database*, *table*, and *column* (for relationship databases). The client does all the *heavy lifting* of connecting to the resource and extracting the metadata.
 
+- [Relational Databases](#relational-databases)
+- [Document Stores](#document-stores)
+- [Delimited Files](#delimited-files)
+- [Data Dictionaries](#data-dictionaries)
+- [Excel](#excel)
+- [File System](#file-system)
+- [Variant Call Format (VCF) Files](#variant-call-format-vcf-files)
+- [REDCap (MySQL)](#redcap-mysql)
+- [REDCap (REST API)](#redcap-rest-api)
+- [REDCap (CSV)](#redcap-csv)
+- [Harvest (REST API)](#harvest-rest-api)
+
 ### Built-in Backends
 
 Backends are grouped by type. The first section lists the backend name and any dependencies that must be installed for the backend.
 
-One or more **options** can be passed to the backend. **Hierarchy** lists the path from the origin to the elements, for example `db.tables` will access the table nodes. `db.tables['Employee'].columns` will access all the columns on the `Employee` table.
+One or more *options* can be passed to the backend. The backend *hierarchy* lists the path from the origin to the components, for example `db.tables` will access the tables and `db.tables['Employee'].columns` will access all the columns on the `Employee` table.
 
 #### Relational Databases
 
@@ -71,7 +83,7 @@ Backends for fixed width delimited files.
 - `file`
 - `columns`
 
-### Data Dictionary
+### Data Dictionaries
 
 Backends for data dictionary-style delimited files.
 
@@ -139,7 +151,7 @@ Backends for interacting with files and directories.
 - `file`
 - `field`
 
-#### REDCap (via MySQL)
+#### REDCap (MySQL)
 
 - [`redcap-mysql`](http://nbviewer.ipython.org/urls/raw.github.com/cbmi/origins/master/notebooks/REDCap%2520MySQL%2520Example.ipynb) - depends on MySQL backend
 
@@ -158,7 +170,7 @@ Backends for interacting with files and directories.
 - `forms`
 - `fields`
 
-#### REDCap (via API)
+#### REDCap (REST API)
 
 - [`redcap-api`](http://nbviewer.ipython.org/urls/raw.github.com/cbmi/origins/master/notebooks/REDCap%2520API%2520Example.ipynb) - depends on [PyCap](https://pypi.python.org/pypi/PyCap)
 
@@ -174,7 +186,7 @@ Backends for interacting with files and directories.
 - `forms`
 - `fields`
 
-#### REDCap (via CSV)
+#### REDCap (CSV)
 
 - [`redcap-csv`](http://nbviewer.ipython.org/urls/raw.github.com/cbmi/origins/master/notebooks/REDCap%2520CSV%2520Example.ipynb)
 
@@ -188,7 +200,7 @@ Backends for interacting with files and directories.
 - `forms`
 - `fields`
 
-#### Harvest Web API
+#### Harvest (REST API)
 
 - [`harvest`](http://nbviewer.ipython.org/urls/raw.github.com/cbmi/origins/master/notebooks/Harvest%2520Example.ipynb) - depends on [requests](https://pypi.python.org/pypi/requests)
 
