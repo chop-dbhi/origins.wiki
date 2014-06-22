@@ -46,7 +46,7 @@ A base Origins install supports the following backends:
 - sqlite
 - redcap-csv
 
-The other backends require additional libraries (usually one) in order to connect to the data source. View the list of [[built-in backends|Resource Backends#builtin-backends]] for the install requirements.
+The other backends require additional libraries (usually one) in order to connect to the data source. View the list of [[backends|Resource Backends]] for the install requirements.
 
 ## Use Cases
 
