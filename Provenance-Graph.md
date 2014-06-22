@@ -89,7 +89,8 @@ Corresponds to an [entity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-
 
 - **origins:id** - Application-supplied object identifier.
 - **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when it is created.
-- **origins:sha1** - The SHA1 hash of this object's properties. This is generated based on JSON-encoding of the properties. Note that only non-Origins properties are considered.
+- **origins:label** - Standard attribute for a human-readable label of the object.
+- **origins:description** - Standard attribute for a human-readable description of the object.
 - **origins:timestamp** - Time in milliseconds since Epoch this node was created. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage events.
 
 #### Types
