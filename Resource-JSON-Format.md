@@ -28,6 +28,8 @@ General attributes apply to the resource, components, and relationships objects.
 - **type** - Relationship type between the start and end components.
 - **start** - ID of the start component
 - **end** - ID of the end component
+- **directed** (experimental) - A boolean denoted the relationship is directed. Default is false.
+- **dependence** (experimental) - A boolean denoting the components have a dependency on each other. That is, if a component changes, an event will be triggered on behalf of the other component. If `directed` is true, the dependence is one-way (end depends on start), otherwise it is a bi-directional dependence.
 
 ## JSON Representation
 
