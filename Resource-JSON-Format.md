@@ -1,4 +1,4 @@
-## Format
+## Specification
 
 Origins defines a JSON-serializable format for representing resources. It contains four top-level attributes:
 
