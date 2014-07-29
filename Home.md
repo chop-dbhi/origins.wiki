@@ -1,13 +1,18 @@
-Origins provides a model for organizing domain knowledge (DK).
+Origins is a toolkit for modeling, organizing, and tracking domain knowledge.
 
 Modeling domain knowledge involves:
 
 - identifying components relevant to the application
 - creating semantic links between components understood by the domain
-- tracking changes made to components over time
-- ascertaining dependence between components for propagating change
+- declaring dependence between components for change propagation
 
 Organizing domain knowledge involves:
 
-- grouping physically or logically related components in resources
-- categorizing resources in one or more collections
+- combining components into physical or logical resources for application needs
+- grouping resources into one or more collections for the application or domain
+
+Tracking domain knowledge involves:
+
+- accounting for whom or what influence the components
+- maintaining a change history for each component
+- assessing dependents of changed components
