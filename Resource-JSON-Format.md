@@ -18,11 +18,13 @@ General attributes apply to the resource, components, and relationships objects.
 
 ### Component Attributes
 
+- **resource** - An ID of an external resource. If supplied, this denotes the component is externally managed and as a result only *included*, but not managed by the current resource.
 - **type** - Declared type of the component such as *Database*, *File*, *Service*, *Column*, etc.
 - **parent** - ID of the structural parent of the current component.
 
 ### Relationship Attributes
 
+- **resource** - An ID of an external resource. If supplied, this denotes the relationship is externally managed and as a result only *included*, but not managed by the current resource.
 - **type** - Relationship type between the start and end components.
 - **start** - ID of the start component
 - **end** - ID of the end component
