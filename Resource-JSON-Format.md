@@ -1,3 +1,5 @@
+## Format
+
 Origins defines a JSON-serializable format for representing resources. It contains four top-level attributes:
 
 - **version** - Format version. This should be specified to prevent backwards compatibility issues across versions of the format.
@@ -5,7 +7,7 @@ Origins defines a JSON-serializable format for representing resources. It contai
 - **components** - A map of components where keys are the stable component IDs and the values are objects containing the component attributes.
 - **relationships** - A map of relationships where keys are the stable relationship IDs and the values are objects containing the relationship attributes.
 
-**General Attributes**
+### General Attributes
 
 General attributes apply to the resource, components, and relationships objects. These attributes are interpreted by Origins for use in identification and indexing.
 
@@ -14,18 +16,18 @@ General attributes apply to the resource, components, and relationships objects.
 - **description** - The verbose description of the entity.
 - **properties** - An object of domain-specific property/value pairs.
 
-**Component Attributes**
+### Component Attributes
 
 - **type** - Declared type of the component such as *Database*, *File*, *Service*, *Column*, etc.
 - **parent** - ID of the structural parent of the current component.
 
-**Relationship Attributes**
+### Relationship Attributes
 
 - **type** - Relationship type between the start and end components.
 - **start** - ID of the start component
 - **end** - ID of the end component
 
-## Format
+## JSON Representation
 
 ```javascript
 {
@@ -56,5 +58,37 @@ General attributes apply to the resource, components, and relationships objects.
 ```
 
 ## Example
+
+```javascript
+{
+    "version": 1.0,
+    "resource": {
+        "id": "https://api.twitter.com/1.1/statuses/user_timeline.json",
+        "label": "User Timeline",
+        "description": "Returns a collection of the most recent Tweets posted by the user indicated by the screen_name or user_id parameters."
+    },
+    "components": {
+        "service": {
+            "label": "User Timeline",
+            "description": "Returns a collection of the most recent Tweets posted by the user indicated by the screen_name or user_id parameters.",
+            "type": "Service"
+        },
+        "payload": {
+            "label": "Response Payload",
+            "description": "An array of Tweets",
+            "type": "Tweets"
+        },
+        "parameters/user_id": {
+            "label": "user_id",
+            "description": "The ID of the user for whom to return results for.",
+            "type": "Parameter",
+            "properties": {
+                "data_type": "integer"
+            }
+        },
+        ...
+    }
+}
+```
 
 *Note: since the ID is used as the key for the `components` and `relationship` maps, the `id` does not need to be supplied in the attributes.*
