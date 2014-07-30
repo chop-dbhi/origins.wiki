@@ -3,7 +3,7 @@ Origins is a toolkit for modeling, organizing, and tracking domain knowledge.
 Modeling domain knowledge involves:
 
 - identifying components relevant to the application
-- defining relationships between components represented by the domain
+- defining relationships between components understood by the domain
 - declaring dependence in relationships for automatic change propagation
 
 Organizing domain knowledge involves:
