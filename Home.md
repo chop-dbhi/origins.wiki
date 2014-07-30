@@ -25,7 +25,9 @@ Tracking domain knowledge involves:
 
 The Origins data model is a superset of the [W3C PROV data model](http://www.w3.org/TR/prov-dm/) which provides structure for representing provenance data. The data model defines component and relationship types that are sub-types of the PROV Entity type as well as organizational types including resource and collection.
 
-Data is persisted in [Neo4j](http://www.neo4j.org), a highly scalable, ACID compliant graph database.
+### Graph Database
+
+The data model is expressed as a graph to facilitate the flexibility of the domain and target applications. Data is persisted to [Neo4j](http://www.neo4j.org), a highly scalable and ACID compliant graph database.
 
 ### Programmatic API
 
