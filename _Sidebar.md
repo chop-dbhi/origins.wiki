@@ -1,5 +1,8 @@
 - [[Home]]
-- [[Resource Backends]]
+- [[Getting Started]]
+- Data Model
+- REST Service
+- Web Client
 - [[Provenance]]
   - [[Graph|Provenance Graph]]
   - [[Notes|Provenance Notes]]
