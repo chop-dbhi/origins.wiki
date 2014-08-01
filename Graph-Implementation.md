@@ -1,0 +1,1 @@
+The data model is expressed as a graph to facilitate the flexibility of the domain and target applications. Data is persisted in [Neo4j](http://www.neo4j.org), a highly scalable and ACID compliant graph database.
