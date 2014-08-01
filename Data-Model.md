@@ -1,7 +1,5 @@
 The Origins data model is a superset of the [W3C PROV data model](http://www.w3.org/TR/prov-dm/) which provides structure for representing provenance data. The data model defines Component and Relationship types that are sub-types of the PROV Entity type as well as Resource and Collection types for organization purposes.
 
-## PROV Data Model Introduction
-
 Object types are entities, agents, and activities, but all objects support *subtyping* by specifying the `prov:type` attribute. The specification provides a few pre-defined types that are common for provenance data.
 
 PROV relation types link at least two objects together, but may link more objects for added context. A relation is classified as an *influence*, *alternate*, or *membership*. In addition, some of the influence relations represent an *instantaneous event* that occurred between objects which *could* occur again at some other point in time. In contrast, the alternate and membership types are static and can only occur once between objects.
