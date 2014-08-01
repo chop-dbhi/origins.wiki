@@ -1,0 +1,1 @@
+Origins comes with a set of [[tailored Cypher queries|Cypher Queries]] for effectively utilizing the graph. To improve the usability of these bare queries, Origins comes with an programmatic API written in Python that encapsulates the execution, parsing of results, and structuring of output for downstream consumption.
