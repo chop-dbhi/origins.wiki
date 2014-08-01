@@ -1,5 +1,3 @@
-## Specification
-
 Origins defines a JSON-serializable format for representing resources. It contains four top-level attributes:
 
 - **version** - Format version. This should be specified to prevent backwards compatibility issues across versions of the format.
