@@ -10,6 +10,50 @@ The provenance data model defines a derivation relation denoting one entity is d
 
 For example, if object `A` has two revisions `a1` and `a2`, object `B` could be defined with `b1` deriving from `a2`. Although `B` is derived from `A` provenance is stored independently for `A` and `B`.
 
-### Can provenance be used for data modeling?
+### What is a *dependent entity* and how is it modeled?
 
-No. Provenance is about the *activities involved in producing, influencing, or delivering a piece of data or a thing*.
+Dependence can be explained with a familiar example. 
+
+Most commenting systems allow comments to be edited in-place. The following (fairly common) scenario describes how editing a comment effectively *corrupts* replies.
+
+- Bob writes comment
+- Sue replies to comment
+- Bob edits his comment
+- Bill reads Bob's comment and then Sue's reply
+- Sue's reply does not make sense to Bill
+
+The simple act of Bob updating his original comment effectively *invalidated* replies that were made prior to the edit. The web is grounded on concurrent access of resources. However, resources that have no mechanism for tracking change will result in confused users.
+
+Provenance data is, by definition, immutable and changes to an *existing* entity is impossible. An *update* in provenance speak is a physically equivalent to a new derivation of the entity.
+
+The above scenario can be more explicitly represented using time:
+
+- Bob writes comment(8:20)
+- Sue replies(8:27) to comment(8:20)
+- Bob edits(8:28) his comment(8:20)
+- Bill reads Bob's comment(8:28) and then Sue's reply(8:27)
+- Sue's reply(8:27) does not make sense to Bill
+
+It's clear why Sue's reply may not make sense to Bill since he read it after Bob's edit. Bob's edit invalidates his previous comment and implicitly invalidates Sue's reply to the comment since a new version exists. Of course if the first iteration of the comment is viewed, Sue's reply is still valid.
+
+Sue's reply is *dependent* on Bob's comment, but more specifically, the first version of his comment. The act of Bob *revising* his comment implicitly invalidates Sue's comment since the context may have changed. In this particular scenario, the commenting system *should* notify Sue of the update to Bob's comment so that Sue can confirm her comment is still valid or update her comment to align with the changes.
+
+Origins supports dependence through the formation of relationships between components. There are two core attributes, *dependence* and *directed* that influence the behavior of dependence between the start and end components.
+
+### What *is* equality in Origins?
+
+Origins does not impose semantics on equality since it is domain specific. This is articulated in the PROV specification:
+
+> An application that processes PROV data should handle equivalent instances in the same way. This guideline is necessarily imprecise because "in the same way" is application-specific.
+
+Specifically, PROV does not define constraints for identifiers across bundles (in the same document) nor across documents. See the [response to a public comment](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-482_.28Bundles_and_IDs.29) regarding this issue.
+
+### So no data structure in Origins is mutable?
+
+Origins does not impose a constraint that entities cannot be mutated, however the recommendation is to only mutate attributes that are not relevant to it's provenance. The suggested pattern for representing an entity that changes over time is to use the specialization relation between a *base* entity and it's revisions.
+
+See the [mutable resources note](http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments#ISSUE-569_.28Mutable_resources.29)
+
+### References
+
+- http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments
