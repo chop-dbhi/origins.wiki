@@ -1,6 +1,6 @@
 ## Overview
 
-Origins is a toolkit for modeling, organizing, and tracking domain knowledge.
+Origins is a toolkit for **modeling**, **organizing**, and **tracking** domain knowledge.
 
 Modeling domain knowledge involves:
 
