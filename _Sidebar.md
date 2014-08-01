@@ -2,11 +2,11 @@
 - [[Getting Started]]
 - [[Tutorial]]
 - [[FAQ]]
-- [[Guides]]
+- Usage Guides
     - [[Modeling: Components & Relationships]]
     - [[Organizing: Resources & Collections]]
     - [[Tracking: Provenance]]
-- [[Technical]]
+- Technical Reference
     - [[Data Model]]
     - [[Cypher Queries]]
     - [[Programmatic API]]
