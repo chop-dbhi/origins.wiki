@@ -1,21 +1,28 @@
-The Origins Provenance Graph contains an implementation of the [W3C PROV Data Model](http://www.w3.org/TR/prov-dm/) specification. The data model defines a set of components which consist of object types and relation types.
+The Origins data model is a superset of the [W3C PROV data model](http://www.w3.org/TR/prov-dm/) which provides structure for representing provenance data. The data model defines Component and Relationship types that are sub-types of the PROV Entity type as well as Resource and Collection types for organization purposes.
 
-Object types are entities, agents, and activities, but all objects support *subtyping* by specifying the `prov:type` attribute. The specification provides a few pre-defined that are common for provenance data.
+## PROV Data Model Introduction
 
-Relation types link at least two objects together, but may link more objects for added context. A relation is classified as an *influence*, *alternate*, or *membership*. In addition, some of the influence relations represent an *instantaneous event* that occurred between objects which *could* occur again at some other point in time. In contrast, the alternate and membership types are static and can only occur once between objects.
+Object types are entities, agents, and activities, but all objects support *subtyping* by specifying the `prov:type` attribute. The specification provides a few pre-defined types that are common for provenance data.
+
+PROV relation types link at least two objects together, but may link more objects for added context. A relation is classified as an *influence*, *alternate*, or *membership*. In addition, some of the influence relations represent an *instantaneous event* that occurred between objects which *could* occur again at some other point in time. In contrast, the alternate and membership types are static and can only occur once between objects.
  
 Bundles are entities that encapsulate one or more expressions. Since they themselves are entities, provenance can be tracked for bundles as well.
 
 *All attributes that apply to these types are stored as properties on nodes or relationships.*
 
+**[Object Attributes](#object-attributes)**
+
 **[Operational Types](#operational-types)**
 
-- [Namespace](#namespace)
+- [Resource](#resource)
+- [Collection](#collection)
 - [Document](#document)
 - [Bundle](#bundle)
 
 **[Object Types](#object-types)**
 
+- [Component](#component)
+- [Relationship](#relationship)
 - [Entity](#entity)
 - [Activity](#activity)
 - [Agent](#agent)
@@ -38,34 +45,52 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 - [Membership](#membership)
 - [Dependence](#dependence)
 
-**[Examples](#examples)**
-
-- [Document to graph](#document-to-graph)
-
 ---
+
+## Object Attributes
+
+Attributes that apply to all objects. These attributes are used by Origins for use in identification and indexing. Object-specific constraints or semantics are discussed in the object's section. *Attributes names are prefixed with `origins:`, but left out here for brevity.*
+
+- **id** - A natural identifier of the object.
+- **uuid** - An auto-generated random UUID for the object.
+- **label** - A human-readable label of the object.
+- **description** - A verbose description of the object.
+- **type** - A classification type of the object.
+
+Changes to the above attributes does not result in a new revision to be created for objects that have their provenance being tracked.
+
+### Properties
+
+In addition to the core attributes above, objects can have any number of other attributes which are referred to as the *properties* of the object. The semantics of the application declares that a change in the properties will cause a new revision of that object to be created.
 
 ## Operational Types
 
-### Namespace
+### Resource
 
-All objects rely on semantics from one or more namespaces for expressing their attributes.
+*Provenance is not tracked for this type.*
 
-#### Attributes
+A resource is a named set of [components](#component) and [relationships](#relationship). All components and relationships are managed by a single resource (the managing resource), but can be included by any number of other resources.
 
-- **uri** - The [URI](http://en.wikipedia.org/wiki/Uniform_resource_identifier)
-- **prefix** - The preferred or default prefix of the namespace
+There are two general types of resources: physical and logical.
 
-#### Relationships
+*Physical* resources are those that contain components and relationships derived from a physical source, such as a relational database. The components would consist of the database, tables, and columns and the relationships would consist of the foreign key constraints between columns.
 
-- `(o)-[:reliesOnSemanticsOf]->(ns:Namespace)` - Relationship that links an object to a namespace it relies on for defining the semantics of one or more properties.
+*Logical* resources are for ad-hoc purposes and contain a mashup of components from other resources typically with newly defined relationships between them. A common pattern in Origins is taking two or more physical resources and creating a third logical resource that defines *semantic* relationships between the components for application-specific needs.
 
+### Collection
+
+*Provenance is not tracked for this type.*
+
+A collection is a named set of [resources](#resource). Collections can be used for categorizing resources into the domains or industries they apply to, grouping resources used for a project, or arbitrary sets such as a user's *favorites list*.
 ### Document
 
-Document nodes correspond to provenance documents in formats such as PROV-N, PROV-X, or PROV-O. Descriptions that are defined in the document will be associated with the document node.
+**Work-in-progress (WIP)**
+
+The Document type correspond to provenance documents in formats such as PROV-N, PROV-X, or PROV-O. Descriptions that are defined in the document will be associated with the document.
 
 #### Relationships
 
-- **hadDescription** - Relationship to a provenance description this document defines. This relationship ensures the source of the descriptions imported from documents are not lost. See an [example](#document-to-graph) of how a document/bundle is represented as a graph.
+- **origins:describes** - Relationship to a provenance description this document defines. This relationship ensures the source of the descriptions imported from documents are not lost.
 
 See also [Bundle](#bundle).
 
@@ -73,34 +98,13 @@ See also [Bundle](#bundle).
 
 Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-bundle) as defined in the PROV-DM document.
 
-Bundles supports the `hadDescription` relationship like [documents](#document) since they are containers for provenance descriptions.
+Bundles supports the `origins:describes` relationship like [documents](#document) since they are containers for provenance descriptions.
 
 ## Object Types
-
-An object is a logical representation of a "permanent" node (permanode) with all linked provenance data. The permanode could be an existing node in the graph (and thus connected to directly) or an independent node whose identity is equal to the node of interest. The latter method is recommended if the permanode is defined by another domain (managed by a separate application/workflow) to ensure the permanode is not deleted.
-
-![Permanode Example](https://raw.githubusercontent.com/cbmi/origins/master/diagrams/provenance-permanode.png)
 
 ### Entity
 
 Corresponds to an [entity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity) as defined in the PROV-DM document.
-
-#### Attributes
-
-- **origins:id** - Application-supplied object identifier.
-- **origins:uuid** - Auto-generated [UUID](http://en.wikipedia.org/wiki/Uuid) for the object when it is created.
-- **origins:label** - Standard attribute for a human-readable label of the object.
-- **origins:description** - Standard attribute for a human-readable description of the object.
-- **origins:timestamp** - Time in milliseconds since Epoch this node was created. This should not confused with the time attributes defined in PROV for the Activity, Start, End, Generation, Invalidation and Usage events.
-
-#### Types
-
-Pre-defined entity types for the `prov:type` attribute:
-
-- **prov:Plan** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:plan)
-- **prov:Collection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:collection)
-- **prov:EmptyCollection** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:emptyCollection)
-- **[prov:Bundle](#bundle)** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:bundle) *(note: although defined here, refer to [Bundle](#bundle) type below for details)*
 
 ### Agent
 
@@ -110,23 +114,15 @@ Corresponds to an [agent](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-a
 
 This implies an agent is merely a construct based on the how either an entity or activity is being used. However, in this data model agents are treated as independent of entities and activities to prevent ambiguity during lookups.
 
-#### Types
-
-Pre-defined agent types for the `prov:type` attribute:
-
-- **prov:Person** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:person)
-- **prov:Organization** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:organization)
-- **prov:SoftwareAgent** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:softwareAgent)
-
 ### Activity
 
 Corresponds to an [activity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-activity) as defined in the PROV-DM document.
 
 ## Relation Types
 
-Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects. This is a requirement of [hypergraphs](http://en.wikipedia.org/wiki/Hypergraph) which support relating multiple objects. The underlying graph implementation such not formally support hyperedges and thus needs to be modeled as a node.
+Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects. This is a requirement of [hypergraphs](http://en.wikipedia.org/wiki/Hypergraph) which support connecting multiple objects with one edge.
 
-*Note: the relationship between the two primary objects could be defined with the relation node acting as a supplementary, but this is not being introduced to prevent confusion as to which query pattern to rely on.*
+*For brevity, all code example below omit the `prov:` prefix on the node labels and relationship types.*
 
 ### Generation
 
@@ -187,14 +183,6 @@ Corresponds to [Invalidation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#co
 ### Derivation
 
 Corresponds to [Derivation](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#concept-derivation) as defined in the PROV-DM document.
-
-#### Types
-
-Pre-defined derivation types for the `prov:type` attribute:
-
-- **prov:Revision** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:revision)
-- **prov:Quotation** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:quotation)
-- **prov:PrimarySource** - [spec](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#dfn-prov:primarySource)
 
 #### Relationships
 
@@ -281,60 +269,3 @@ Corresponds to [Dependence](https://github.com/cbmi/origins/wiki/Provenance-Exte
 
 - `(:Dependence)-[:dependent]->(:Entity)`
 - `(:Dependence)-[:dependency]->(:Entity)`
-
-## Examples
-
-### Document to Graph
-
-A PROV-N document expressed as a graph (using the Cypher language).
-
-```provn
-document
-    prefix ex <http://example.org/>
-
-    entity(ex:e)
-
-    bundle ex:b
-        activity(ex:a, -, -)
-        wasGeneratedBy(ex:e, ex:a, -)
-    endBundle
-endDocument
-```
-
-```cypher
-// Ensure all namespaces used by this document are created; the
-// prov namespace is implied for the document.
-MERGE (ex:Namespace {uri: 'http://example.org'})
-MERGE (prov:Namespace {uri: 'http://www.w3.org/ns/prov#'})
-
-// Create nodes and relationships for main provenance data
-CREATE
-    (e:Entity {`prov:id`: 'e'}),
-    (a:Activity {`prov:id`: 'a'}),
-    (g:Generation),
-
-    // Link objects to relations
-    (g)-[:entity]->(e),
-    (g)-[:activity]->(a),
-
-    // Create document
-    (d:Document {filename: '/path/to/test.xml'}),
-    (b:Bundle {`prov:id`: 'b'}),
-
-    // Link statements to document
-    (d)-[:hadDescription {`prov:id`: 'ex'}]->(ex),
-    (d)-[:hadDescription {`prov:id`: 'ex:e'}]->(e),
-    (d)-[:hadDescription {`prov:id`: 'ex:b'}]->(b),
-      
-    // Link statements to bundle
-    (b)-[:hadDescription {`prov:id`: 'ex:a'}]->(a),
-    (b)-[:hadDescription]->(g),
-
-    // Link objects to the namespaces they rely on
-    (e)-[:hadSemanticsFrom]->(ex),
-    (e)-[:hadSemanticsFrom]->(prov),
-    (a)-[:hadSemanticsFrom]->(ex),
-    (a)-[:hadSemanticsFrom]->(prov),
-    (b)-[:hadSemanticsFrom]->(ex),
-    (b)-[:hadSemanticsFrom]->(prov);
-```
