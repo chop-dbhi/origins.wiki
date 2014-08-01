@@ -3,9 +3,10 @@
 - [[Tutorial]]
 - [[FAQ]]
 - Usage Guides
-    - [[Modeling: Components & Relationships]]
-    - [[Organizing: Resources & Collections]]
-    - [[Tracking: Provenance]]
+    - [[Modeling Components and Relationships]]
+    - [[Organizing with Resources and Collections]]
+    - [[Tracking and Recording Provenance]]
+    - [[Generating Resources from Existing Sources]]
 - Technical Reference
     - [[Data Model]]
     - [[Graph Implementation]]
