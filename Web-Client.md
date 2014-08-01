@@ -1,0 +1,1 @@
+To start making use of Origins immediately, a web client is provided that consists only of static files for ease of deployment. The client consumes the REST service supplied by Origins and targets information and administration needs of the data.
