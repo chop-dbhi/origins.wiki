@@ -12,6 +12,8 @@ Bundles are entities that encapsulate one or more expressions. Since they themse
 
 **[Object Attributes](#object-attributes)**
 
+- [Properties](#properties)
+
 **[Operational Types](#operational-types)**
 
 - [Resource](#resource)
