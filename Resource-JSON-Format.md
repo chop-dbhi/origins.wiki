@@ -7,25 +7,28 @@ Origins defines a JSON-serializable format for representing resources. It contai
 - **components** - A map of components where keys are the stable component IDs and the values are objects containing the component attributes.
 - **relationships** - A map of relationships where keys are the stable relationship IDs and the values are objects containing the relationship attributes.
 
-### General Attributes
+### Core Attributes
 
-General attributes apply to the resource, components, and relationships objects. These attributes are interpreted by Origins for use in identification and indexing.
+Core attributes apply to all objects. These attributes are interpreted by Origins for use in identification and indexing. Object-specific constraints or semantics are discussed in the object's section.
 
-- **id** (required) - The supplied identifier of the entity.
-- **label** - The human-readable label of the entity.
-- **description** - The verbose description of the entity.
-- **properties** - An object of domain-specific property/value pairs.
+- **id** (required) - A natural identifier of the object.
+- **uuid** - An auto-generated random UUID for the object.
+- **label** - A human-readable label of the object.
+- **description** - A verbose description of the object.
+- **type** - A classification type of the object.
 
 ### Component Attributes
 
+The *id* attribute must be unique relative to the resource that manages the component, but not necessarily unique to the graph.
+
 - **resource** - An ID of an external resource. If supplied, this denotes the component is externally managed and as a result only *included*, but not managed by the current resource.
-- **type** - Declared type of the component such as *Database*, *File*, *Service*, *Column*, etc.
 - **parent** - ID of the structural parent of the current component.
 
 ### Relationship Attributes
 
+The *id* attribute must be unique relative to the resource that manages the relationship, but not necessarily unique to the graph.
+
 - **resource** - An ID of an external resource. If supplied, this denotes the relationship is externally managed and as a result only *included*, but not managed by the current resource.
-- **type** - Relationship type between the start and end components.
 - **start** - ID of the start component
 - **end** - ID of the end component
 - **directed** (experimental) - A boolean denoted the relationship is directed. Default is false.
