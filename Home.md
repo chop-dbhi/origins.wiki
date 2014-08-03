@@ -30,3 +30,7 @@ Tracking domain knowledge involves:
 - accounting for whom or what influence the components and relationships
 - maintaining a change history for each component or relationship
 - assessing dependents of changed components
+
+---
+
+*Thanks to Patrick Henning for providing input to previous drafts.*
