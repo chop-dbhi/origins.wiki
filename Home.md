@@ -1,4 +1,6 @@
-Origins is a toolkit for managing domain knowledge.
+### Origins is a toolkit for managing domain knowledge.
+
+The intended audience of Origins are those who work with *a wide variety of data* or *data processing workflows*.
 
 ### What exactly *is* domain knowledge?
 
@@ -12,7 +14,7 @@ A challenge of having domain knowledge is maintaining it over time. It requires 
 
 ### How is domain knowledge managed?
 
-Origins has it's roots in a healthcare environment for managing semantic links between disparate data models and modeling data-flow processes such as ETL pipelines. Origins provides a simple way of modeling the components and relationships involved in these systems, but more importantly, support for tracking of changes over time, and handling reconciliation between dependent components.
+Origins has its roots in a healthcare environment for managing semantic links between disparate data models and modeling data-flow processes such as ETL pipelines. Origins provides a simple way of modeling the components and relationships involved in these systems, but more importantly, support for tracking of changes over time, and handling reconciliation between dependent components.
 
 Modeling domain knowledge involves three steps.
 
