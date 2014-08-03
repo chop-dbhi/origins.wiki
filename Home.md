@@ -1,45 +1,29 @@
-### Origins is a toolkit for managing domain knowledge.
+### Overview
 
-### Background
+Origins has been developed as a result of many years of building data integration and analysis applications for healthcare data. The observed and constant challenges of these systems include:
 
-Origins was created based on a history of developing complex integration processes of healthcare data. The challenges in this process involve:
+- modeling the systems and processes involved in the application and how they are related to each other
+- making this "modeled" information transparent and accessible to non-technical people
+- handling changes to the underlying systems, processes, or integration requirements over time
 
-- modeling how data from each source system are related or processed
-- making this "modeled" information accessible to the non-technical people
-- handling changes to the data sources or requirements of the integration over time
+Origins was built to deal with these challenges and focuses on *modeling*, *organizing*, and *tracking* the [[domain knowledge|FAQ#what-exactly-is-domain-knowledge]] involved in building these kinds of systems.
 
-The target audience of Origins are those working with a wide variety of data or data integration/processing workflows.
+Modeling domain knowledge involves identifying:
 
-### What exactly *is* domain knowledge?
-
-Domain knowledge refers to having skillful awareness or familiarity in a specific area, such as a trade, subject of study, or simply an idea. Having expert knowledge in a domain requires understanding its vocabulary (and the semantics thereof), its assumptions and constraints, and its relation to other domains.
-
-If asked, *"What is the common cold?"*, the majority of people would answer acceptably. If asked, *"What is nasopharyngitis?"*, most would have trouble understanding because they wouldn't know the word "nasopharyngitis" - part of the vocabulary that belongs to healthcare domain knowledge.
-
-Domain knowledge isn't always black and white. If told, *"People catch 'nasopharyngitis' frequently throughout the year."*, many would infer that "nasopharyngitis" refers to "the common cold". There is an inverse relationship between provided context and required domain knowledge, though. As better context is provided, less domain knowledge may be required to communicate effectively. However, there's a drop-off where it seems no amount of provided context can acceptably replace understanding the necessary domain knowledge.
-
-A challenge of having domain knowledge is maintaining it over time. It requires deliberate effort and exposure to the domain - refining current knowledge, learning new concepts, and pruning those that are no longer valid or important. These changes are ongoing and impact the way the domain is understood in relation to others.
-
-### How is domain knowledge managed?
-
-Origins has its roots in a healthcare environment for managing semantic links between disparate data models and modeling data-flow processes such as ETL pipelines. Origins provides a simple way of modeling the components and relationships involved in these systems, but more importantly, support for tracking of changes over time, and handling reconciliation between dependent components.
-
-Modeling domain knowledge involves three steps.
-
-- identifying components relevant to the application
-- defining relationships between components understood by the domain
-- declaring dependence in relationships for automatic change propagation
+- the components involved with application
+- the relationships between components as defined or apply to the application
+- which relationships represents a dependence between components
 
 Organizing domain knowledge involves:
 
-- combining components and relationships into resources for application context
-- grouping resources into one or more collections for organization and discoverability
+- combining components and relationships into resources for modularity and composability
+- grouping resources into one or more collections for classification and discoverability
 
 Tracking domain knowledge involves:
 
-- accounting for whom or what influence the components and relationships
 - maintaining a change history for each component or relationship
-- assessing dependents of changed components
+- assessing the dependency chain of changed components
+- accounting for whom or what influences change to components and relationships
 
 ---
 
