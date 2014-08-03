@@ -1,0 +1,7 @@
+Domain knowledge refers to having skillful awareness or familiarity in a specific area, such as a trade, subject of study, or simply an idea. Having expert knowledge in a domain requires understanding its vocabulary (and the semantics thereof), its assumptions and constraints, and its relation to other domains.
+
+If asked, *"What is the common cold?"*, the majority of people would answer acceptably. If asked, *"What is nasopharyngitis?"*, most would have trouble understanding because they wouldn't know the word "nasopharyngitis" - part of the vocabulary that belongs to healthcare domain knowledge.
+
+Domain knowledge isn't always black and white. If told, *"People catch 'nasopharyngitis' frequently throughout the year."*, many would infer that "nasopharyngitis" refers to "the common cold". There is an inverse relationship between provided context and required domain knowledge, though. As better context is provided, less domain knowledge may be required to communicate effectively. However, there's a drop-off where it seems no amount of provided context can acceptably replace understanding the necessary domain knowledge.
+
+A challenge of having domain knowledge is maintaining it over time. It requires deliberate effort and exposure to the domain - refining current knowledge, learning new concepts, and pruning those that are no longer valid or important. These changes are ongoing and impact the way the domain is understood in relation to others.
