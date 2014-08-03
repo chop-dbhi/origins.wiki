@@ -1,6 +1,14 @@
 ### Origins is a toolkit for managing domain knowledge.
 
-The intended audience of Origins are those who work with *a wide variety of data* or *data processing workflows*.
+### Background
+
+Origins was created based on a history of developing complex integration processes of healthcare data. The challenges in this process involve:
+
+- modeling how data from each source system are related or processed
+- making this "modeled" information accessible to the non-technical people
+- handling changes to the data sources or requirements of the integration over time
+
+The target audience of Origins are those working with a wide variety of data or data integration/processing workflows.
 
 ### What exactly *is* domain knowledge?
 
