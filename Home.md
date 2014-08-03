@@ -1,14 +1,14 @@
 Origins is a toolkit for managing domain knowledge.
 
-### What *exactly* is domain knowledge?
+### What exactly *is* domain knowledge?
 
-Domain knowledge is the opposite of common knowledge. This is generally referred to as having *expertise* in something, such as an trade, area of study, or simply an idea. Having expertise from a knowledge perspective is understanding the domain's vocabularies and their semantics, the assumptions and constraints of the domain (i.e. common sense of a domain), and how this knowledge relates to other domains.
+Domain knowledge refers to having skillful awareness or familiarity in a specific area, such as a trade, subject of study, or simply an idea. Having expert knowledge in a domain requires understanding its vocabulary (and the semantics thereof), its assumptions and constraints, and its relation to other domains.
 
-For example, if asked *"what is the common cold"*, the majority of people would be able to answer correctly. If asked what *"what is nasopharyngitis"* is, most would not know the word and thus could not answer. The latter term is part of a vocabulary that most people outside of healthcare are not aware of and thus do not have the domain knowledge to answer the question.
+If asked, *"What is the common cold?"*, the majority of people would answer acceptably. If asked, *"What is nasopharyngitis?"*, most would have trouble understanding because they wouldn't know the word "nasopharyngitis" - part of the vocabulary that belongs to healthcare domain knowledge.
 
-Domain knowledge is not always black and white. If the question above included the statement, *"people catch 'nasopharyngitis' frequently throughout the year"*, many people would be able to infer "nasopharyngitis" is the "common cold". There is an inverse relationship between available context and required domain knowledge. As more context becomes available, less domain knowledge may be required to communicate information. However there is certainly a drop-off where no amount of context will replace having the necessary domain knowledge for understanding.
+Domain knowledge isn't always black and white. If told, *"People catch 'nasopharyngitis' frequently throughout the year."*, many would infer that "nasopharyngitis" refers to "the common cold". There is an inverse relationship between provided context and required domain knowledge, though. As better context is provided, less domain knowledge may be required to communicate effectively. However, there's a drop-off where it seems no amount of provided context can acceptably replace understanding the necessary domain knowledge.
 
-The challenge of domain knowledge is maintaining it over time since it requires deliberate effort and exposure to the domain. This involves refining current knowledge, learning new concepts, and pruning concepts that no longer valid or important. Furthermore, these changes inevitably impact how the domain is related to others.
+A challenge of having domain knowledge is maintaining it over time. It requires deliberate effort and exposure to the domain - refining current knowledge, learning new concepts, and pruning those that are no longer valid or important. These changes are ongoing and impact the way the domain is understood in relation to others.
 
 ### How is domain knowledge managed?
 
