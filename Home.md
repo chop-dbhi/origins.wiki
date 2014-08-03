@@ -6,7 +6,7 @@ Origins has been developed as a result of many years of building data integratio
 - making this "modeled" information transparent and accessible to non-technical people
 - handling changes to the underlying systems, processes, or integration requirements over time
 
-Origins was built to deal with these challenges and focuses on *modeling*, *organizing*, and *tracking* the [[domain knowledge|FAQ#what-exactly-is-domain-knowledge]] involved in building these kinds of systems.
+Origins was built to deal with these challenges and focuses on *modeling*, *organizing*, and *tracking* the [[domain knowledge|FAQ#what-exactly-is-domain-knowledge]] involved in building these kinds of applications.
 
 Modeling domain knowledge involves identifying:
 
