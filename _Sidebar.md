@@ -1,6 +1,7 @@
 - [[Home]]
 - [[Getting Started]]
 - [[Tutorial]]
+- [[Additional Resources]]
 - [[FAQ]]
 - Usage Guides
     - [[Modeling Components and Relationships]]
