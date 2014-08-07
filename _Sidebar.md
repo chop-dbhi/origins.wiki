@@ -13,6 +13,7 @@
     - [[Graph Implementation]]
     - [[Cypher Queries]]
     - [[Programmatic API]]
+        - [[Events|Programmatic Api#events]]
     - [[REST Service]]
     - [[Web Client]]
     - [[JSON Specification]]
