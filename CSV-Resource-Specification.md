@@ -1,5 +1,12 @@
 *Work-in-progress (WIP)*
 
+- [Overview](#overview)
+- [Columns](#columns)
+- [Semantics](#semantics)
+- [Example](#example)
+
+## Overview
+
 Origins defines a CSV format for representing a resource. This format is designed for manual creation and updates of resources as supposed to automatic generation from existing sources. In most cases, there *are no* systems that represent the resource needing to be created and thus requires a domain expert to manually create the resource.
 
 Since the format is focused on simplicity for the most common needs, the feature set is a bit more limited than the [[JSON format|JSON Resource Specification]]. This format **does not** support:
