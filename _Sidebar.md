@@ -16,4 +16,6 @@
         - [[Events|Programmatic Api#events]]
     - [[REST Service]]
     - [[Web Client]]
-    - [[JSON Specification]]
+    - [[File Formats]]
+        - [[JSON|JSON Specification]]
+        - [[CSV|CSV Specification]]
