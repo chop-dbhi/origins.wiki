@@ -17,5 +17,6 @@
     - [[REST Service]]
     - [[Web Client]]
     - [[File Formats]]
-        - [[JSON|JSON Specification]]
-        - [[CSV|CSV Specification]]
+        - Resources
+            - [[JSON|JSON Resource Specification]]
+            - [[CSV|CSV Resource Specification]]
