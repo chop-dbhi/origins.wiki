@@ -39,7 +39,7 @@ Since the format is focused on simplicity for the most common needs, the feature
 id | uuid | label | type | description | parent | start | end | directed | dependence | properties
 ---|------|-------|------|-------------|--------|-------|-----|----------|------------|-----------
 chinook | | Chinook | Database | | | | | | | |
-artist | | Artist | Table | | |chinook | | | | |
+artist | | Artist | Table | | chinook | | | | | |
 artist/artistid | | Artist Id | Column | | artist | | | | | primary_key=true, data_type=integer
 artist/name | | Name | Column | | artist | | | | | |
 album | | Album | Table | | chinook | | | | | |
