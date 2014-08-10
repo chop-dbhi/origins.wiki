@@ -1,5 +1,11 @@
 ### Overview
 
+Origins is free and open source toolkit for building information dependency graphs across your data, systems, and operations.
+
+Origins is easy to start using and immediately adds value to your team or organization. Its primary feature, however, is handling the inevitable change that occurs over time to your data, systems, and operations using integrated [data provenance](http://en.wikipedia.org/wiki/Provenance#Data_provenance) techniques.
+
+---
+
 Origins has been developed as a result of many years of building data integration and analysis applications for healthcare data. The observed and constant challenges of these systems include:
 
 - modeling the systems and processes involved in the application and how they are related to each other
