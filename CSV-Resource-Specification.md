@@ -23,8 +23,8 @@ Since the format is focused on simplicity for the most common needs, the feature
 - **parent** - ID of the parent component. This only applies to component rows.
 - **start** - ID of the start component. This only applies to relationships rows. This must be an `id` of a component defined in the file or a UUID of an external component.
 - **end** - ID of the end component. This only applies to relationships rows. This must be an `id` of a component defined in the file or a UUID of an external component.
-- **directed** (experimental) - A boolean denoted the relationship is directed. Default is `0` (false). This only applies to relationships rows.
-- **dependence** (experimental) - A boolean denoting the components have a dependency on each other. That is, if a component changes, an event will be triggered on behalf of the other component. If `directed` is true, the dependence is one-way (end depends on start), otherwise it is a bi-directional dependence. This only applies to relationships rows.
+- **directed** (experimental) - A boolean denoted the relationship is directed. Default is `false`. This only applies to relationships rows.
+- **dependence** (experimental) - A boolean denoting the components have a dependency on each other. That is, if a component changes, an event will be triggered on behalf of the other component. If `directed` is true, the dependence is one-way (end depends on start), otherwise it is a bi-directional dependence. This only applies to relationships rows. Default is `false`.
 - **properties** - Arbitrary comma-separated key/value pairs representing the properties of the component or relationship. Values that contain spaces or commas must be quoted.
 
 ## Semantics
