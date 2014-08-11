@@ -30,9 +30,10 @@ Since the format is focused on simplicity for the most common needs, the feature
 ## Semantics
 
 - The file must have the header defined with the correct field names
-- Rows that contain UUID are treated as external components or relationship
+- Rows that contain an UUID are treated as an external component or relationship
 - Relationship rows must contain valid values in the `start` and `end` columns
-- All other rows are treated as components and must not contain relationship-based values.
+- All other rows are treated as components and must not contain relationship-based values
+- Property values are coerced into native types (boolean, number) based on simple heuristics
 
 ## Example
 
