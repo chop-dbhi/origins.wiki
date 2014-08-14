@@ -25,3 +25,11 @@ docker run --name origins \
            --env ORIGINS_REDIS_HOST=redis \
            bruth/origins
 ```
+
+## Using [Fig](http://fig.sh/)
+
+You can download the [fig.yml](https://github.com/cbmi/origins/blob/master/docker/fig.yml) file supplied in the Origins repository and then run.
+
+```bash
+fig up
+```
