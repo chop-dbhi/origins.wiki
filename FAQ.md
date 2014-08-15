@@ -1,3 +1,7 @@
+### Does Origins handle authorization or multi-tenancy?
+
+Not currently. However, there is an [open discussion](https://github.com/cbmi/origins/issues/85) about whether it is appropriate for Origins to support this layer and to what extent. Please join the discussion and share your thoughts and use cases!
+
 ### What exactly *is* domain knowledge?
 
 Domain knowledge refers to having skillful awareness or familiarity in a specific area, such as a trade, subject of study, or simply an idea. Having expert knowledge in a domain requires understanding its vocabulary (and the semantics thereof), its assumptions and constraints, and its relation to other domains.
