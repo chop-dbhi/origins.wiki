@@ -18,3 +18,6 @@
         - Resources
             - [[JSON|JSON Resource Specification]]
             - [[CSV|CSV Resource Specification]]
+        - Provenance
+            - [[JSON|JSON Provenance Specification]]
+            - [[CSV|CSV Provenance Specification]]
