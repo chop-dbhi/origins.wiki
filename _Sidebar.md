@@ -10,10 +10,7 @@
     - [[Generating Resources from Existing Sources]]
 - Technical Reference
     - [[Data Model]]
-    - [[Graph Implementation]]
-    - [[Cypher Queries]]
-    - [[REST Service]]
-    - [[Web Client]]
+    - [[REST Resources]]
     - [[File Formats]]
         - Resources
             - [[JSON|JSON Resource Specification]]
