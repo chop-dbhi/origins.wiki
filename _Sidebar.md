@@ -1,8 +1,8 @@
 - [[Home]]
 - [[Getting Started]]
 - [[Tutorial]]
-- [[Additional Resources]]
 - [[FAQ]]
+- [[Learning Resources]]
 - Usage Guides
     - [[Modeling Components and Relationships]]
     - [[Organizing with Resources and Collections]]
