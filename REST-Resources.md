@@ -163,10 +163,10 @@ POST /resources/
 
 **Data**
 
-Name|Type|Description
-----|----|-----------
-`name` **(required)**|`string`|The name of the resource
-`type` **(required)**|`string`|The type or classification of this resource, e.g. Document or Database.
+Name|Type|Description|Notes
+----|----|-----------|-----
+`name`|`string`|The name of the resource|Required
+`type`|`string`|The type or classification of this resource, e.g. Document or Database.|Required
 `description`|`string`|The summary or description of the resource
 `id`|`string` or `integer`|A user-defined ID that can be used as an alternate identifier to the auto-generated UUID.
 
@@ -180,7 +180,9 @@ Name|Type|Description
 }
 ```
 
-### Get a single resource by UUID
+### Get a single resource
+
+Returns a single resource by it's UUID.
 
 ```
 GET /resources/{uuid}/
@@ -200,6 +202,8 @@ GET /resources/{uuid}/
 
 #### Update a resource
 
+Updates the full representation of the resource.
+
 ```
 PUT /resources/{uuid}/
 ```
@@ -213,6 +217,8 @@ PUT /resources/{uuid}/
 ```
 
 #### Patch a resource
+
+Updates a portion of the resource.
 
 ```
 PATCH /resources/{uuid}/
