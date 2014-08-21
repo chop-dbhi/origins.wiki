@@ -10,6 +10,7 @@
     - [[Generating Resources from Existing Sources]]
 - Technical Reference
     - [[Data Model]]
+    - [[Provenance Capture]]
     - [[REST Resources]]
     - [[File Formats]]
         - Resources
