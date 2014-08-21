@@ -52,15 +52,17 @@ In addition to the core types, Origins includes an implementation of the [W3C PR
 
 Origins defines a tiny set of standard attributes that can be defined on any object for identification and labeling.
 
-All nodes get an auto-generated random [UUID](http://en.wikipedia.org/wiki/Universally_unique_identifier) stored as the `uuid` attribute.
+Auto-generated attributes:
 
-In addition, the following attributes may be defined:
+- `uuid` - An auto-generated random [UUID](http://en.wikipedia.org/wiki/Universally_unique_identifier)
+- `time` - A auto-generated timestamp in milliseconds when the object is created.
+
+In addition, the following attributes may also be defined:
 
 - `id` - An application-defined identifier of the object. The serves as an alternate identifier during data imports.
 - `label` - A human-readable label of the object.
 - `description` - A verbose description of the object.
 - `type` - A classification type of the object.
-- `time` - A auto-generated timestamp in milliseconds when the object is created.
 
 ### Properties
 
