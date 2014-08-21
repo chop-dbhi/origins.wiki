@@ -1,9 +1,9 @@
 The Origins data model has four core types:
 
-- Resource
-- Component
-- Relationship
-- Collection
+- **Resource**
+- **Component**
+- **Relationship**
+- **Collection**
 
 The high-level metagraph looks like this:
 
@@ -60,6 +60,7 @@ In addition, the following attributes may be defined:
 - `label` - A human-readable label of the object.
 - `description` - A verbose description of the object.
 - `type` - A classification type of the object.
+- `timestamp` - A auto-generated timestamp when the object is created.
 
 ### Properties
 
