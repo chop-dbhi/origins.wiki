@@ -7,7 +7,7 @@ The Origins data model has four core types:
 
 The high-level metagraph looks like this:
 
-![Origins Data Model Metagraph](https://cloud.githubusercontent.com/assets/515142/3996537/77de8692-2936-11e4-85f7-c0dfeff4d661.png)
+![Origins Data Model Metagraph](https://cloud.githubusercontent.com/assets/515142/4003046/b3c4d0da-2972-11e4-92c4-bcf3e3575f5c.png)
 
 - Resources contain zero or more components and relationships
 - Components and relationships are managed by **one** resource (acts as a namespace)
