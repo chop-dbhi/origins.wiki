@@ -48,7 +48,7 @@ In addition to the core types, Origins includes an implementation of the [W3C PR
 
 ---
 
-### Attributes
+## Attributes
 
 Origins defines a tiny set of standard attributes that can be defined on any object for identification and labeling.
 
@@ -61,11 +61,11 @@ In addition, the following attributes may be defined:
 - `description` - A verbose description of the object.
 - `type` - A classification type of the object.
 
-#### Properties
+### Properties
 
 Most objects will have one or more *properties* that make up the object's content. Properties are defined as a sub-object in the attributes.
 
-#### Example
+### Example
 
 Attributes with properties:
 
@@ -95,7 +95,7 @@ In practice, resources are either considered *physical* or *logical*.
 
 Components make up the primary content of a resource. Each encapsulates some bit of data or information which collectively make up the whole of the resource.
 
-#### Attributes
+##### Attributes
 
 - `parent` - More often than not, components have a natural hierarchical structure with respective to their defining resource. When a component is created, it's `parent` can be specified which is the UUID of the component it descends from. In the context of Origins, this structure simply provides a way to navigate components within a resource.
 
@@ -118,7 +118,7 @@ A collection is a named set of [resources](#resource). Collections can be used f
 
 ### Objects
 
-### Entity
+#### Entity
 
 Corresponds to an [entity](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-entity) as defined in the PROV-DM document.
 
