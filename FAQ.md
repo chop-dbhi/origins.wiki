@@ -1,3 +1,15 @@
+### What exactly does it mean for an object to be *invalid*?
+
+Invalidation applies to objects that are:
+
+- Previous versions
+- Deleted
+- Deprecated
+
+Data provenance requires immutability, otherwise the provenance itself would be corrupt. For example, if I have a task with a set of sub-tasks and I (physically) delete the task, the sub-tasks would be *orphaned* since they are no longer have a reference. The alternate is to *invalidate* the task ("deletion" being the cause) so the sub-tasks continue to have context. The task itself may no longer be relevant at a high-level, but the sub-tasks are effectively corrupt unless the task is maintained.
+
+Origins takes this approach with data as well. Nothing is physically deleted when using the public API. Invalid objects will not appear by default in lists of things, but are accessible directly (URL) and in some cases by an additional flag (e.g. `invalid=show`).
+
 ### Does Origins handle authorization or multi-tenancy?
 
 Not currently. However, there is an [open discussion](https://github.com/cbmi/origins/issues/85) about whether it is appropriate for Origins to support this layer and to what extent. Please join the discussion and share your thoughts and use cases!
