@@ -144,6 +144,7 @@ Corresponds to a [bundle](http://www.w3.org/TR/2013/REC-prov-dm-20130430/#term-b
 ##### Relationships
 
 - **origins:describes** - Relationship to a provenance description this document defines. This relationship ensures the source of the descriptions imported from documents are not lost.
+
 ### Relations
 
 Although relation types define relationships between objects, they are represented as nodes in the graph since some relation types require the ability to connect more than two objects. This is a requirement of [hypergraphs](http://en.wikipedia.org/wiki/Hypergraph) which support connecting multiple objects with one edge.
