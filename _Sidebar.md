@@ -11,6 +11,7 @@
 - Technical Reference
     - [[Data Model]]
     - [[Provenance Capture]]
+    - [[Internal API]]
     - [[REST Resources]]
     - [[File Formats]]
         - Resources
