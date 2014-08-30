@@ -11,7 +11,7 @@ The return value of the functions is a map with the following keys:
 
 Module: `origins.graph.core.nodes`
 
-#### Attributes
+##### Attributes
 
 - `uuid` - An auto-generated UUID for the node.
 - `id` - An ID that is persisted across revisions of this node. This may be supplied by the client, otherwise one will be auto-generated.
@@ -21,7 +21,7 @@ Module: `origins.graph.core.nodes`
 
 Adds a node to the graph.
 
-#### Arguments
+##### Arguments
 
 - `attrs` - Attributes for the node.
 - `labels` - Set of labels to give the node. Labels act as a minimal schema to differentiate nodes in the graph such as `Person` or `Book`.
@@ -36,7 +36,7 @@ Patches the attributes of the node with the passed attributes. The semantics of 
 
 If the patched output is different from the prior state, a new revision is created, otherwise it exits.
 
-#### Arguments
+##### Arguments
 
 - `uuid` (required) - The UUID of the node whose attributes are being set.
 - `attrs` - Attributes being set on the node.
@@ -46,7 +46,7 @@ If the patched output is different from the prior state, a new revision is creat
 
 Invalidates a node in the graph and invalidates all edges pointing to it.
 
-#### Arguments
+##### Arguments
 
 - `uuid` (required) - The UUID of the node being removed.
 
@@ -56,7 +56,7 @@ Module: `origins.graph.core.edges`
 
 Edges connect two nodes with an optional dependence.
 
-#### Attributes
+##### Attributes
 
 - `uuid` - An auto-generated UUID for the edge.
 - `id` - An ID that is persisted across revisions of this edge. This may be supplied by the client, otherwise one will be auto-generated.
@@ -69,7 +69,7 @@ Defines an edge between two nodes in the graph. The physical representation of t
 
 In addition to this verbose representation, a *native* edge is formed between the nodes with a type specified by the `type` attribute. The edge exists as long as the node-based edge is valid. This provides a native representation of the nodes and edges in the graph for query purposes.
 
-#### Arguments
+##### Arguments
 
 - `start` (required) - The UUID of a node which is the start of the edge.
 - `end` (required) - The UUID of a node which is the end of the edge.
@@ -85,7 +85,7 @@ Patches the attributes of the edge with the passed attributes. The semantics of 
 
 If the patched output is different from the prior state, a new revision is created, otherwise it exits.
 
-#### Arguments
+##### Arguments
 
 - `uuid` (required) - The UUID of the edge whose attributes are being set.
 - `attrs` - Attributes being set on the edge.
@@ -95,7 +95,7 @@ If the patched output is different from the prior state, a new revision is creat
 
 Invalidates an edge in the graph.
 
-#### Arguments
+##### Arguments
 
 - `uuid` (required) - The UUID of the edge being removed.
 
