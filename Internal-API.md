@@ -38,7 +38,7 @@ If the patched output is different from the prior state, a new revision is creat
 
 #### Arguments
 
-- `uuid` **required** - The UUID of the node whose attributes are being set.
+- `uuid` (required) - The UUID of the node whose attributes are being set.
 - `attrs` - Attributes being set on the node.
 - `force` - If true, forces a change to be recorded.
 
@@ -48,7 +48,7 @@ Invalidates a node in the graph and invalidates all edges pointing to it.
 
 #### Arguments
 
-- `uuid` **required** - The UUID of the node being removed.
+- `uuid` (required) - The UUID of the node being removed.
 
 ## Edges
 
@@ -71,8 +71,8 @@ In addition to this verbose representation, a *native* edge is formed between th
 
 #### Arguments
 
-- `start` - The UUID of a node which is the start of the edge.
-- `end` - The UUID of a node which is the end of the edge.
+- `start` (required) - The UUID of a node which is the start of the edge.
+- `end` (required) - The UUID of a node which is the end of the edge.
 - `attrs` - Attributes for the edge.
 
 ### Set
@@ -87,7 +87,7 @@ If the patched output is different from the prior state, a new revision is creat
 
 #### Arguments
 
-- `uuid` **required** - The UUID of the edge whose attributes are being set.
+- `uuid` (required) - The UUID of the edge whose attributes are being set.
 - `attrs` - Attributes being set on the edge.
 - `force` - If true, forces a change to be recorded.
 
@@ -97,7 +97,7 @@ Invalidates an edge in the graph.
 
 #### Arguments
 
-- `uuid` **required** - The UUID of the edge being removed.
+- `uuid` (required) - The UUID of the edge being removed.
 
 ## Example
 
