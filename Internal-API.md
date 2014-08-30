@@ -1,16 +1,110 @@
-*This is strictly for documentation purposes, but is **not** public API.*
+The `origins.graph.core` contains the core API of Origins that the [[higher-level types|Data Model]] build upon.
 
-The package `origins.graph.core` exports a six functions that represent the core API of the higher level [[data model]]. The return value of functions include:
+The return value of the functions is a map with the following keys:
 
 - `time` - Epoch time in milliseconds when the operation completed
 - `data` - The node or edge data
 - `prov` - The provenance committed as a result of the operation
 - `perf` - A map of elapsed times in milliseconds for specific parts of the operation such as query preparation, query execution, and provenance generation. The `total` time is also included.
 
+## Nodes
+
+Module: `origins.graph.core.nodes`
+
+#### Attributes
+
+- `uuid` - An auto-generated UUID for the node.
+- `id` - An ID that is persisted across revisions of this node. This may be supplied by the client, otherwise one will be auto-generated.
+- `properties` - A map of key/value pairs that represent the data of node.
+
+### Add
+
+Adds a node to the graph.
+
+#### Arguments
+
+- `attrs` - Attributes for the node.
+- `labels` - Set of labels to give the node. Labels act as a minimal schema to differentiate nodes in the graph such as `Person` or `Book`.
+
+### Set
+
+Patches the attributes of the node with the passed attributes. The semantics of patching are as follows:
+
+- Attributes with a `None` value will be unset (if present) in the output
+- The nested `properties` map will be patched using the same semantics
+- All other attributes will be added or changed in the output
+
+If the patched output is different from the prior state, a new revision is created, otherwise it exits.
+
+#### Arguments
+
+- `uuid` **required** - The UUID of the node whose attributes are being set.
+- `attrs` - Attributes being set on the node.
+- `force` - If true, forces a change to be recorded.
+
+### Remove
+
+Invalidates a node in the graph and invalidates all edges pointing to it.
+
+#### Arguments
+
+- `uuid` **required** - The UUID of the node being removed.
+
+## Edges
+
+Module: `origins.graph.core.edges`
+
+Edges connect two nodes with an optional dependence.
+
+#### Attributes
+
+- `uuid` - An auto-generated UUID for the edge.
+- `id` - An ID that is persisted across revisions of this edge. This may be supplied by the client, otherwise one will be auto-generated.
+- `properties` - A map of key/value pairs that represent the data of edge.
+- `dependence` - Declares the type of dependence between the two nodes: `0` declares no dependence, `1` is uni-directional (start to end), `2` is bi-directional. Default is `1`.
+
+### Add
+
+Defines an edge between two nodes in the graph. The physical representation of this a node (representing the edge) with `origins:start` and `origins:end` edges to the respective nodes. It is modeled this way so provenance can be linked to the edge as it changes.
+
+In addition to this verbose representation, a *native* edge is formed between the nodes with a type specified by the `type` attribute. The edge exists as long as the node-based edge is valid. This provides a native representation of the nodes and edges in the graph for query purposes.
+
+#### Arguments
+
+- `start` - The UUID of a node which is the start of the edge.
+- `end` - The UUID of a node which is the end of the edge.
+- `attrs` - Attributes for the edge.
+
+### Set
+
+Patches the attributes of the edge with the passed attributes. The semantics of patching are as follows:
+
+- Attributes with a `None` value will be unset (if present) in the output
+- The nested `properties` map will be patched using the same semantics
+- All other attributes will be added or changed in the output
+
+If the patched output is different from the prior state, a new revision is created, otherwise it exits.
+
+#### Arguments
+
+- `uuid` **required** - The UUID of the edge whose attributes are being set.
+- `attrs` - Attributes being set on the edge.
+- `force` - If true, forces a change to be recorded.
+
+### Remove
+
+Invalidates an edge in the graph.
+
+#### Arguments
+
+- `uuid` **required** - The UUID of the edge being removed.
+
+## Example
+
 ### 1. Add Joe user
 
 ```python
-joe = core.add_node({'label': 'Joe'})
+joe = nodes.add({'label': 'Joe'})
 ```
 
 #### Output
@@ -55,8 +149,8 @@ joe = core.add_node({'label': 'Joe'})
 Another node `graphs` is created to be linked to. The formed edge is "Joe uses graphs".
 
 ```python
-graphs = core.add_node({'label': 'graphs'})
-joe_uses_graphs = core.add_edge(joe, graphs, {'label': 'uses'})
+graphs = nodes.add({'label': 'graphs'})
+joe_uses_graphs = edges.add(joe, graphs, {'label': 'uses'})
 ```
 
 #### Output
@@ -117,7 +211,7 @@ Edges have their `start` and `end` nodes embedded in the output.
 Actually, Joe *abuses* graphs, so we will update the edge.
 
 ```python
-joe_abuses_graphs = core.update_edge(joe_uses_graphs, {'type': 'abuses'})
+joe_abuses_graphs = edges.set(joe_uses_graphs, {'type': 'abuses'})
 ```
 
 #### Output
@@ -197,7 +291,7 @@ The notable parts to this is that a new edge is formed with the update `type` at
 Joe mistakenly generalized graphs for graph databases. We should update this term.
 
 ```python
-graph_dbs = core.change_node(graphs, {'label': 'graph databases'})
+graph_dbs = nodes.set(graphs, {'label': 'graph databases'})
 ```
 
 #### Output
@@ -259,7 +353,7 @@ Joe still abuses *graphs*, why not *graph databases*? This is where the notion o
 The name "Joe" may be not be recognizable to some, so Joe decides to change his name to include his surname.
 
 ```python
-core.change_node(joe, {'label': 'Joe Smith'})
+joe_smith = nodes.set(joe, {'label': 'Joe Smith'})
 ```
 
 #### Output
