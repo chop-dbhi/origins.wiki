@@ -1,12 +1,5 @@
 The `origins.graph.core` contains the core API of Origins that the [[higher-level types|Data Model]] build upon.
 
-The return value of the functions is a map with the following keys:
-
-- `time` - Epoch time in milliseconds when the operation completed
-- `data` - The node or edge data
-- `prov` - The provenance committed as a result of the operation
-- `perf` - A map of elapsed times in milliseconds for specific parts of the operation such as query preparation, query execution, and provenance generation. The `total` time is also included.
-
 ## Nodes
 
 Module: `origins.graph.core.nodes`
