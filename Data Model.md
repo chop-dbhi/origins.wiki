@@ -108,10 +108,10 @@ Relationships relate two components.
 
 ##### Attributes
 
-- `start` - The UUID of a component node
-- `end` - The UUID of a component node
-- `direction` - Declares the direction of the edge, either `bidirected`, `directed`, `reverse` or `none`. The direction determines whether the a new revision of this edge will be formed when one of the node changes. Given edge `A` &rarr `B`, if the direction is set to `none`, if `A` or `B` changes this edge will be invalidated. If the edge is `directed` (the default) and `A` changes, a new revision of this edge will be formed between `A'` and `B`. When the edge is `bidirected` if `A` or `B` changes this edge will be formed between the new revisions.
-- `dependence` - Declares the type of dependence between the edge's nodes, either `mutual`, `forward`, `inverse`, or `none`. Which dependence is chosen determines what occurs when either node is *removed*. Given `A` &rarr; `B` again, a forward dependence will result in `A` being implicitly removed if `B` is removed. An `inverse` dependence will cause `B` to be implicitly removed if `A` is removed. A `mutual` dependence declares the *other* will be removed regardless of direction. And a `none` dependence (the default) will not implicitly remove either node.
+- `start` (required) - The UUID of a component node
+- `end` (required) - The UUID of a component node
+- `direction` - Declares the direction of the edge, either `bidirected`, `directed`, or `reverse`. The direction determines whether the a new revision of this edge will be formed when one of the node changes. Given edge `A` &rarr `B`, if the edge is `directed` (the default) and `A` changes, a new revision of this edge will be formed between `A'` and `B`. When the edge is `bidirected` if `A` or `B` changes this edge will be formed between the new revisions.
+- `dependence` - Declares the type of dependence between the edge's nodes, either `mutual`, `forward`, or `inverse`. Which dependence is chosen determines what occurs when either node is *removed*. Given `A` &rarr; `B`, a forward dependence will result in `A` being implicitly removed if `B` is removed. An `inverse` dependence will cause `B` to be implicitly removed if `A` is removed. A `mutual` dependence declares the *other* will be removed regardless of direction. By default no dependence is set.
 
 #### Collection
 
