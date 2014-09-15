@@ -1,5 +1,5 @@
 - [[Home]]
-- [[Background]]
+- [[About]]
 - [[Getting Started]]
 - [[Tutorial]]
 - [[FAQ]]
