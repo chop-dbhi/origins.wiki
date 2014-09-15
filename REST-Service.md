@@ -1,1 +1,0 @@
-To increase the number of possible consumers of the graph, Origins comes with a REST service that exposes resources corresponding to most of the functions defined in programmatic API. Response data are tailored to kind of operation being performed (GET, PUT, POST) and make effective use of data linking.
