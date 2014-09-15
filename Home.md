@@ -7,34 +7,15 @@ Origins is a free and open source service for building information [dependency g
 
 Origins is easy to start using and immediately adds value to your team or organization. Its primary feature, however, is handling the inevitable change that occurs over time to your data, systems, and operations using integrated [data provenance](http://en.wikipedia.org/wiki/Provenance#Data_provenance) models and techniques.
 
----
+*Learn more about the project on the [[About]] page.*
 
-Origins has been developed as a result of many years of building data integration and analysis applications for healthcare data. The observed and constant challenges of these systems include:
+### Features
 
-- modeling the systems and processes involved in the application and how they are related to each other
-- making this "modeled" information transparent and accessible to non-technical people
-- handling changes to the underlying systems, processes, or integration requirements over time
-
-Origins was built to deal with these challenges and focuses on *modeling*, *organizing*, and *tracking* the [[domain knowledge|FAQ#what-exactly-is-domain-knowledge]] involved in building these kinds of applications.
-
-Modeling domain knowledge involves identifying:
-
-- the components involved with application
-- the relationships between components as defined or apply to the application
-- which relationships represents a dependence between components
-
-Organizing domain knowledge involves:
-
-- combining components and relationships into resources for modularity and composability
-- grouping resources into one or more collections for classification and discoverability
-
-Tracking domain knowledge involves:
-
-- maintaining a change history for each component or relationship
-- assessing the dependency chain of changed components
-- accounting for whom or what influences change to components and relationships
-
----
+- Simple data model for modeling *resources* and their individual *components*
+- Create typed *relationships* between components with support for declaring dependence between them
+- Transparent versioning of data using provenance techniques
+- HTTP REST API as the primary interface for usage
+- Ability to register [webhooks](http://en.wikipedia.org/wiki/Webhook) for each data type or individual components
 
 ### Target Applications
 
