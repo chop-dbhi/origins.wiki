@@ -16,4 +16,4 @@ The configuration options for Origins are defined a JSON-encoded file with zero 
 }
 ```
 
-*Note, do not copy and paste this since this is technically not valid JSON due to the comments.*
+*Note, do not copy and paste this since this is technically not valid JSON due to the comments. Also these are the default values which are used without a custom configuration.*
