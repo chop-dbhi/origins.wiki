@@ -1,3 +1,0 @@
-- Deriving `label` and `description` from properties
-    - Webhook that updates the attributes (could loop)
-    - Schema for object type, mapping properties => attributes
