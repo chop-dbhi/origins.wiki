@@ -37,3 +37,7 @@ The resources involved typically include:
 - Code/process that performs the extract, transform and load (ETL) from the data sources into the target
     - Consists of queries, requests, mappings, aggregation, etc.
     - This process changes most often due to changes made to the above resources or due to technical constraints. In either case, knowing when, what, and why something changed increases the trustworthiness of the data.
+
+---
+
+**Next:** [[Getting Started]]
