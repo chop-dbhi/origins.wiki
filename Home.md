@@ -13,9 +13,9 @@ Origins is easy to start using and immediately adds value to your team or organi
 
 - Simple data model for modeling *resources* and their individual *components*
 - Create typed *relationships* between components with support for declaring dependence between them
-- Transparent versioning of data using provenance techniques
-- HTTP REST API as the primary interface for usage
-- Ability to register [webhooks](http://en.wikipedia.org/wiki/Webhook) for each data type or individual components
+- Automatic versioning of resources, components, and relationships using data provenance techniques
+- HTTP REST API as the primary interface
+- Event triggers for changes that occur
 
 ### Target Applications
 
