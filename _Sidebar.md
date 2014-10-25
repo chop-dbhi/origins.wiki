@@ -3,6 +3,7 @@
 - [[Getting Started]]
 - [[Tutorial]]
 - [[FAQ]]
+- [[Namespace]]
 - [[Learning Resources]]
 - Usage Guides
     - [[Modeling Components and Relationships]]
