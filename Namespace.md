@@ -1,4 +1,9 @@
-The official prefix is `origins`.
+The namespace of terminologies Origins uses.
+
+- The official prefix is `origins`.
+- The official namespace is http://origins.link/ns# (which currently redirects to this page).
+
+---
 
 <h3 id="Occurrent"><a href="#Occurrent">Occurrent</a></h3>
 
