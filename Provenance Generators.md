@@ -1,8 +1,4 @@
-A **resource backend** is composed of a *client* and a set of classes for each structural component in the metadata, such as *database*, *table*, and *column* (for relationship databases). The client does all the *heavy lifting* of connecting to the resource and extracting the metadata.
-
-Backends are grouped by type. The first section lists the backend name and any dependencies that must be installed for the backend.
-
-One or more *options* can be passed to the backend. The backend *hierarchy* lists the path from the origin to the components, for example `db.tables` will access the tables and `db.tables['Employee'].columns` will access all the columns on the `Employee` table.
+A *provenance generator* extracts or infers the entities, agents, activities, and relations from a data source. Below are a set of built-in generators Origins provides. It is implemented as a standalone service.
 
 - [Relational Databases](#relational-databases)
 - [Document Stores](#document-stores)
