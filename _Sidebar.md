@@ -1,6 +1,6 @@
 - [[Home]]
 - [[About]]
-- [[Getting Started]]
+- [[Setup]]
 - [[Tutorial]]
 - [[FAQ]]
 - [[Namespace]]
