@@ -1,16 +1,19 @@
-#### Data Integration
+### Project management
 
-Data integration is generally either preliminary work to incorporate data to perform some specific analysis or it's a large-scale data warehousing project. In either case the decisions made and general process are similar.
+Projects begin with a set of decisions (requirements or ideas) that act as the basis for all decisions going forward. A decision may explicitly define a set of outcomes that are expected once the implementation is carried out. However, most decisions hold a set of assumptions that imply the expected outcomes.
 
-The resources involved typically include:
+For example, a requirement may be for "the website to have a green color scheme". A designer will create the color scheme and apply it to the website. After review, the powers that be may decide to change the requirement to a "blue color scheme". As a result, the design will need to change.
 
-- Inclusion and exclusion criteria of data
-    - e.g. "include people who live in new york", "prune items from the feed older than 5 minutes"
-- The chosen sources data whether it be existing systems or prospective capture
-    - e.g. census_data.csv, https://example.org/feed.json
-    - The structure of these resources would represented as discrete components, e.g. column "name" vs. "age"
-- The target data model/structure the data will be loaded into
-    - e.g. "table 'person' in a PostgreSQL database"
-- Code/process that performs the extract, transform and load (ETL) from the data sources into the target
-    - Consists of queries, requests, mappings, aggregation, etc.
-    - This process changes most often due to changes made to the above resources or due to technical constraints. In either case, knowing when, what, and why something changed increases the trustworthiness of the data.
+The above example can be generalized to a decision tree and the implementations of those decisions. When a decision changes a new path must be formed in the decision tree with the new information. Any paths downstream from that decision must be re-evaluated to whether the decisions and implementations are still valid.
+
+Origins supports building decision trees by creating links between "things". In this example, a "thing" is a decision, idea, requirement, or implementation. Once the links are created, changes to a "thing" will result in a notification of the dependent things that are affected. For minor cases the link can be "re-established", but in other cases the dependent things may need to change as well.
+
+### Data integration
+
+Applications or services that involve data from multiple heterogeneous sources must define how those data are related. In the simplest case a mapping can be defined between the relevant fields, such as "field A in source X is the same as field A in source Y". In more complicated (and realistic) mappings, a transformation is typically needed on one of the sides to make it structurally compatible or semantically equivalent to the other data.
+
+These mappings are typically encoded in implementation of the integration pipeline in extract, transform, and load (ETL) scripts or point-and-click data integration software. This reduces the visibility of how data is actually linked to non-technical stakeholders.
+
+Origins can be used to declare the mappings between data sources independent of the implementation. This increases the visibility of how data is being linked and more importantly makes it possible to track changes to those data and links over time as the data sources evolve.
+
+Another benefit of creating the links between fields in Origins is that it can be incrementally during the planning phases. Rather than jumping to the implementation while the requirements are still evolving, the modeling can be done in Origins.
