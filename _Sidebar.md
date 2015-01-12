@@ -2,6 +2,7 @@
 - [[About]]
 - [[Setup]]
 - [[Tutorial]]
+- [[Events]
 - [[FAQ]]
 - [[Namespace]]
 - [[Learning Resources]]
