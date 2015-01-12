@@ -1,7 +1,6 @@
 - [[Home]]
 - [[About]]
 - [[Setup]]
-- [[Tutorial]]
 - [[Events]]
 - [[FAQ]]
 - [[Namespace]]
