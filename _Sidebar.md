@@ -1,7 +1,6 @@
 - [[Home]]
 - [[About]]
 - [[Setup]]
-- [[Events]]
 - [[FAQ]]
 - [[Namespace]]
 - [[Learning Resources]]
